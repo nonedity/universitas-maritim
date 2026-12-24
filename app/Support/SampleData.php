@@ -19,7 +19,7 @@ final class SampleData
                 'title' => 'Full-Mission Bridge & Engine Simulation',
                 'subtitle' => 'Prepare for international watchkeeping certificates with 360-degree bridge simulators and ARPA radar labs.',
                 'image_path' => 'images/samples/hero-bridge.svg',
-                'link_url' => '/training',
+                'link_url' => '/trainings',
                 'sort_order' => 2,
                 'is_active' => true,
             ],
@@ -27,7 +27,7 @@ final class SampleData
                 'title' => 'Safety & Sea Survival Excellence',
                 'subtitle' => 'Hands-on Basic Safety Training and offshore emergency response drills in our dedicated maritime survival complex.',
                 'image_path' => 'images/samples/hero-survival.svg',
-                'link_url' => '/training',
+                'link_url' => '/trainings',
                 'sort_order' => 3,
                 'is_active' => true,
             ],
@@ -41,6 +41,71 @@ final class SampleData
             'title' => 'Preparing Resilient Seafarers for Tomorrow\'s Oceans',
             'body' => "At Sucky Maritime University, we unite rigorous academic scholarship with real-world command experience. Every cadet graduates ready to lead safely, sustainably, and ethically across international waters.\n\nProf. Capt. Hendra Wijaya, M.Mar. — Rector, Sucky Maritime University",
             'image_path' => 'images/samples/rector.svg',
+        ];
+    }
+
+    public static function visionMissionPage(): array
+    {
+        return [
+            'key' => 'vision_mission',
+            'title' => 'Advancing Maritime Science & Seafaring Leadership',
+            'body' => "Our Vision\nTo become a globally recognized center of excellence in maritime education, sustainable shipping, and marine technology by 2035.\n\nOur Mission\nDeliver competency-based nautical, engineering, and port logistics curricula meeting international IMO standards.\nAdvance green propulsion, smart port automation, and marine safety engineering through industry partnerships.\nGuarantee structured onboard training aboard our university fleet prior to officer licensing exams.\nEmpower regional seafarers and maritime SMEs through certified short courses and safety outreach.",
+            'image_path' => 'images/samples/news-logistics.svg',
+        ];
+    }
+
+    public static function studyPrograms(): array
+    {
+        return [
+            [
+                'name' => 'Nautical Science',
+                'slug' => 'nautical-science',
+                'degree' => 'B.Sc.',
+                'description' => 'Covers bridge watchkeeping, celestial and electronic navigation, cargo handling, and maritime meteorology with a twelve-month sea project.',
+                'image_path' => 'images/samples/hero-vessel.svg',
+            ],
+            [
+                'name' => 'Marine Engineering',
+                'slug' => 'marine-engineering',
+                'degree' => 'B.Eng.',
+                'description' => 'Focuses on marine diesel propulsion, auxiliary machinery, electrical power distribution, and automated engine room diagnostics.',
+                'image_path' => 'images/samples/hero-engine.svg',
+            ],
+            [
+                'name' => 'Port & Maritime Logistics',
+                'slug' => 'port-maritime-logistics',
+                'degree' => 'B.Sc.',
+                'description' => 'Prepares graduates for container terminal management, chartering, customs compliance, and multimodal ocean freight optimization.',
+                'image_path' => 'images/samples/news-logistics.svg',
+            ],
+            [
+                'name' => 'Naval Architecture & Shipbuilding',
+                'slug' => 'naval-architecture-shipbuilding',
+                'degree' => 'B.Eng.',
+                'description' => 'Teaches CAD hull modeling, structural analysis, ship stability, and eco-friendly vessel retrofitting for modern shipyards.',
+                'image_path' => 'images/samples/hero-bridge.svg',
+            ],
+        ];
+    }
+
+    public static function facilities(): array
+    {
+        return [
+            [
+                'name' => 'Full-Mission Bridge Simulator',
+                'description' => '360-degree projection dome simulating congested straits, night pilotage, ARPA radar operations, and severe weather maneuvering.',
+                'image_path' => 'images/samples/hero-bridge.svg',
+            ],
+            [
+                'name' => 'Marine Survival & Fire Complex',
+                'description' => 'Heated survival pool with helicopter underwater escape training, enclosed lifeboat drills, and live fire-fighting mockups.',
+                'image_path' => 'images/samples/hero-survival.svg',
+            ],
+            [
+                'name' => 'University Training Fleet',
+                'description' => 'Three dedicated training vessels led by KM Sucky Nusantara, a 3,200-GT ship with berths for 120 cadets and a dedicated training pier.',
+                'image_path' => 'images/samples/hero-vessel.svg',
+            ],
         ];
     }
 

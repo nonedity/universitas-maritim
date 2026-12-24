@@ -142,45 +142,7 @@
                     link-label="Full Schedule"
                 />
 
-                <div class="overflow-x-auto rounded-md border border-outline-variant bg-surface-container shadow-sm">
-                    <table class="w-full min-w-[640px] border-collapse text-left">
-                        <thead class="border-b border-outline-variant bg-surface-container-low">
-                            <tr>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant">Vessel</th>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant">Route</th>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant">Departure</th>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant">Return</th>
-                                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-on-surface-variant">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-outline-variant">
-                            @foreach ($upcomingSchedules as $schedule)
-                                @php
-                                    $statusTone = match ($schedule['status']) {
-                                        'scheduled' => 'secondary',
-                                        'sailing' => 'primary',
-                                        'completed' => 'neutral',
-                                        'cancelled' => 'danger',
-                                        default => 'neutral',
-                                    };
-                                @endphp
-                                <tr>
-                                    <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">{{ $schedule['ship_name'] }}</td>
-                                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">{{ $schedule['route'] }}</td>
-                                    <td class="whitespace-nowrap px-gutter-lg py-gutter-md font-body text-body-md tabular-nums text-on-surface">
-                                        <time datetime="{{ $schedule['departs_at'] }}">{{ \Illuminate\Support\Carbon::parse($schedule['departs_at'])->format('M d, Y') }}</time>
-                                    </td>
-                                    <td class="whitespace-nowrap px-gutter-lg py-gutter-md font-body text-body-md tabular-nums text-on-surface-variant">
-                                        <time datetime="{{ $schedule['returns_at'] }}">{{ \Illuminate\Support\Carbon::parse($schedule['returns_at'])->format('M d, Y') }}</time>
-                                    </td>
-                                    <td class="px-gutter-lg py-gutter-md">
-                                        <x-ui.badge :tone="$statusTone">{{ ucfirst($schedule['status']) }}</x-ui.badge>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                <x-ui.schedule-table :schedules="$upcomingSchedules" />
             </div>
         </div>
     </section>
