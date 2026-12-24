@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maritime Training — Sucky Maritime University</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface via-secondary-container/15 to-primary-container/15 text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Public Header -->
+  <header class="sticky top-0 z-40 bg-surface-container/90 backdrop-blur-md border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Sucky Maritime</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">University Portal</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary Navigation">
+        <a href="../home/Home.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">Home</a>
+        <a href="../profile/Profile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">Profile</a>
+        <a href="../news/News.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">News</a>
+        <a href="../training/MaritimeTraining.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Maritime Training</a>
+        <a href="../schedule/VesselSchedule.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">Vessel Schedule</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../admin-login/AdminLogin.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-lg">Admin Portal</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" hidden class="lg:hidden bg-surface-container border-t border-outline-variant px-gutter-md py-gutter-md">
+      <nav class="flex flex-col gap-gutter-sm" aria-label="Mobile Navigation">
+        <a href="../home/Home.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">Home</a>
+        <a href="../profile/Profile.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">Profile</a>
+        <a href="../news/News.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">News</a>
+        <a href="../training/MaritimeTraining.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Maritime Training</a>
+        <a href="../schedule/VesselSchedule.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">Vessel Schedule</a>
+        <a href="../admin-login/AdminLogin.html" class="px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface font-label text-label-lg mt-gutter-xs text-center">Admin Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-gutter-md lg:px-page-margin py-section flex flex-col gap-gutter-xl">
+    <!-- Header, Search & Category Filter -->
+    <div class="flex flex-col gap-gutter-lg">
+      <div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary uppercase">STCW Certification Center</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Maritime Training Programs</h1>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Course Categories">
+          <button type="button" data-cat="All" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer">All</button>
+          <button type="button" data-cat="Safety" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low cursor-pointer">Safety &amp; Survival</button>
+          <button type="button" data-cat="Navigation" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low cursor-pointer">Navigation</button>
+          <button type="button" data-cat="Engineering" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low cursor-pointer">Engineering</button>
+          <button type="button" data-cat="Offshore" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low cursor-pointer">Offshore</button>
+        </div>
+
+        <div class="w-full lg:w-80">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col">
+            <span class="sr-only">Search training courses</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+              <input id="course-search" type="search" placeholder="Search STCW code or course..." class="w-full rounded border border-outline-variant bg-surface-container/90 backdrop-blur-sm pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course List & Detail View -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <div class="lg:col-span-6 grid grid-cols-1 gap-gutter-md" id="course-list">
+        <button type="button" data-course="0" data-category="Safety" class="course-item text-left bg-gradient-to-br from-surface-container/90 via-surface-container/80 to-secondary-container/20 backdrop-blur-md border-2 border-primary rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm cursor-pointer">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Safety &amp; Survival</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">STCW A-VI/1</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Basic Safety Training (BST)</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5 Days • Next Cohort: Jan 18, 2027 • 18 Seats Left</p>
+        </button>
+
+        <button type="button" data-course="1" data-category="Navigation" class="course-item text-left bg-gradient-to-br from-surface-container/85 via-surface-container/75 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 hover:border-primary rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm cursor-pointer transition-colors">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Navigation</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">IMO 1.27</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">ECDIS &amp; Radar ARPA Operations</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">4 Days • Next Cohort: Jan 25, 2027 • 10 Seats Left</p>
+        </button>
+
+        <button type="button" data-course="2" data-category="Engineering" class="course-item text-left bg-gradient-to-br from-surface-container/85 via-surface-container/75 to-secondary-container/15 backdrop-blur-md border border-outline-variant/80 hover:border-primary rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm cursor-pointer transition-colors">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Engineering</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">STCW A-III/1</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Engine Room Resource Management</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 Days • Next Cohort: Feb 02, 2027 • 12 Seats Left</p>
+        </button>
+
+        <button type="button" data-course="3" data-category="Offshore" class="course-item text-left bg-gradient-to-br from-surface-container/85 via-surface-container/75 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 hover:border-primary rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm cursor-pointer transition-colors">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Offshore</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">OPITO HUET</span>
+          </div>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">BOSIET &amp; Helicopter Underwater Escape</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 Days • Next Cohort: Feb 09, 2027 • 8 Seats Left</p>
+        </button>
+
+        <p id="course-empty" hidden class="p-gutter-lg bg-surface-container-low/80 backdrop-blur-md border border-outline-variant rounded-md font-body text-body-md text-on-surface-variant text-center">
+          No training courses match your filter criteria.
+        </p>
+      </div>
+
+      <!-- Course Detail Panel -->
+      <aside class="lg:col-span-6 bg-gradient-to-br from-surface-container/90 via-surface-container/85 to-secondary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg lg:p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="c-cat" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Safety &amp; Survival</span>
+          <span id="c-code" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">STCW A-VI/1</span>
+        </div>
+        <h2 id="c-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Basic Safety Training (BST)</h2>
+        <p id="c-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Mandatory international seafarer safety certification covering personal survival techniques, fire prevention and fire fighting, elementary first aid, and personal safety and social responsibilities.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md bg-surface-container-low rounded p-gutter-md border border-outline-variant">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant">Duration</p>
+            <p id="c-duration" class="font-title text-title-md text-on-surface tabular-nums">5 Days (40 hrs)</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant">Next Cohort</p>
+            <p id="c-cohort" class="font-title text-title-md text-secondary tabular-nums">Jan 18, 2027</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-variant">Tuition Fee</p>
+            <p id="c-fee" class="font-title text-title-md text-on-surface tabular-nums">$240 USD</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-xs">Syllabus Modules</h3>
+          <ul id="c-modules" class="list-disc pl-5 flex flex-col gap-1 font-body text-body-sm text-on-surface-variant">
+            <li>Personal Survival Techniques &amp; Liferaft Deployment</li>
+            <li>Fire Prevention, Breathing Apparatus &amp; Live Fire Drills</li>
+            <li>Elementary First Aid &amp; Maritime Trauma Care</li>
+            <li>Personal Safety &amp; Social Responsibilities (PSSR)</li>
+          </ul>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-on-surface-variant">Certificate valid for 5 years internationally</span>
+          <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 cursor-pointer">
+            <span data-design-text-token="label-lg">Register for Course</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Shared Public Footer -->
+  <footer class="bg-on-surface text-surface border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">anchor</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Sucky Maritime University</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">Jl. Pelabuhan Nusantara No. 18, North Jakarta 14310, Indonesia</p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-surface-container-high tabular-nums">+62 21 4390 8810 • info@suckymaritime.ac.id</p>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Portal Navigation</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-surface-container-high">
+          <li><a href="../home/Home.html" class="hover:text-on-primary">Home</a></li>
+          <li><a href="../profile/Profile.html" class="hover:text-on-primary">University Profile</a></li>
+          <li><a href="../news/News.html" class="hover:text-on-primary">News &amp; Updates</a></li>
+          <li><a href="../training/MaritimeTraining.html" class="hover:text-on-primary">Maritime Training</a></li>
+          <li><a href="../schedule/VesselSchedule.html" class="hover:text-on-primary">Training Vessel Schedule</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Information Systems</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-surface-container-high">
+          <li><a href="#siakad" class="hover:text-on-primary">SIAKAD Academic Portal</a></li>
+          <li><a href="#lms" class="hover:text-on-primary">Maritime E-Learning (LMS)</a></li>
+          <li><a href="#library" class="hover:text-on-primary">Digital Maritime Library</a></li>
+          <li><a href="#stcw-verify" class="hover:text-on-primary">STCW Certificate Verification</a></li>
+        </ul>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Staff &amp; Operations</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-surface-container-high">
+          <li><a href="../admin-login/AdminLogin.html" class="hover:text-on-primary">Admin Portal Login</a></li>
+          <li><a href="#career" class="hover:text-on-primary">Cadet Placement &amp; Crewing</a></li>
+          <li><a href="#fleet-ops" class="hover:text-on-primary">Fleet Operations Desk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-on-surface-variant py-gutter-md text-center font-body text-body-sm text-surface-container-high">
+      © 2026 Sucky Maritime University. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById('mobile-menu-btn')?.addEventListener('click', function () {
+        const m = document.getElementById('mobile-menu');
+        const open = m.hasAttribute('hidden');
+        if (open) { m.removeAttribute('hidden'); this.setAttribute('aria-expanded', 'true'); }
+        else { m.setAttribute('hidden', ''); this.setAttribute('aria-expanded', 'false'); }
+      });
+
+      const courses = [
+        {
+          cat: 'Safety & Survival', code: 'STCW A-VI/1', title: 'Basic Safety Training (BST)',
+          desc: 'Mandatory international seafarer safety certification covering personal survival techniques, fire prevention and fire fighting, elementary first aid, and personal safety.',
+          duration: '5 Days (40 hrs)', cohort: 'Jan 18, 2027', fee: '$240 USD',
+          modules: ['Personal Survival Techniques & Liferaft Deployment', 'Fire Prevention, Breathing Apparatus & Live Fire Drills', 'Elementary First Aid & Maritime Trauma Care', 'Personal Safety & Social Responsibilities (PSSR)']
+        },
+        {
+          cat: 'Navigation', code: 'IMO 1.27', title: 'ECDIS & Radar ARPA Operations',
+          desc: 'Simulator-based training on Electronic Chart Display and Information Systems (ECDIS), route planning, sensor integration, and ARPA collision avoidance.',
+          duration: '4 Days (32 hrs)', cohort: 'Jan 25, 2027', fee: '$320 USD',
+          modules: ['ENC Chart Management & Safety Contours', 'Route Planning & Watchkeeping Handover', 'ARPA Target Acquisition & CPA/TCPA Analysis', 'Sensor Failure & Backup Navigation']
+        },
+        {
+          cat: 'Engineering', code: 'STCW A-III/1', title: 'Engine Room Resource Management',
+          desc: 'Leadership, teamwork, and fault-isolation training for marine engineering officers in our full-mission diesel-electric engine room simulator.',
+          duration: '3 Days (24 hrs)', cohort: 'Feb 02, 2027', fee: '$290 USD',
+          modules: ['Engine Watchkeeping & Alarm Prioritization', 'Blackout Recovery & Generator Synchronization', 'Fuel & Lubricating Oil System Troubleshooting', 'Crew Resource Communication']
+        },
+        {
+          cat: 'Offshore', code: 'OPITO HUET', title: 'BOSIET & Helicopter Underwater Escape',
+          desc: 'Offshore safety induction and emergency helicopter underwater escape training in our wave-simulated survival pool.',
+          duration: '3 Days (24 hrs)', cohort: 'Feb 09, 2027', fee: '$410 USD',
+          modules: ['Offshore Safety Induction & H2S Awareness', 'Helicopter Underwater Escape Trainer (HUET)', 'Compressed Air Emergency Breathing System', 'Sea Survival & Winching Drills']
+        }
+      ];
+
+      let activeCat = 'All';
+      const courseItems = document.querySelectorAll('.course-item');
+      const catBtns = document.querySelectorAll('.cat-btn');
+      const searchEl = document.getElementById('course-search');
+      const emptyEl = document.getElementById('course-empty');
+
+      function filterCourses() {
+        const q = (searchEl?.value || '').trim().toLowerCase();
+        let vis = 0;
+        courseItems.forEach((btn) => {
+          const catMatch = activeCat === 'All' || btn.dataset.category === activeCat;
+          const textMatch = btn.textContent.toLowerCase().includes(q);
+          const show = catMatch && textMatch;
+          btn.classList.toggle('hidden', !show);
+          if (show) vis++;
+        });
+        if (vis === 0) emptyEl.removeAttribute('hidden');
+        else emptyEl.setAttribute('hidden', '');
+      }
+
+      catBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          activeCat = b.dataset.cat;
+          catBtns.forEach((x) => {
+            x.classList.remove('bg-primary', 'text-on-primary');
+            x.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+          });
+          b.classList.add('bg-primary', 'text-on-primary');
+          b.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+          filterCourses();
+        });
+      });
+
+      searchEl?.addEventListener('input', filterCourses);
+
+      courseItems.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const c = courses[Number(btn.dataset.course)];
+          if (!c) return;
+          courseItems.forEach((x) => {
+            x.classList.remove('border-2', 'border-primary');
+            x.classList.add('border', 'border-outline-variant');
+          });
+          btn.classList.remove('border', 'border-outline-variant');
+          btn.classList.add('border-2', 'border-primary');
+          document.getElementById('c-cat').textContent = c.cat;
+          document.getElementById('c-code').textContent = c.code;
+          document.getElementById('c-title').textContent = c.title;
+          document.getElementById('c-desc').textContent = c.desc;
+          document.getElementById('c-duration').textContent = c.duration;
+          document.getElementById('c-cohort').textContent = c.cohort;
+          document.getElementById('c-fee').textContent = c.fee;
+          document.getElementById('c-modules').innerHTML = c.modules.map(m => '<li>' + m + '</li>').join('');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

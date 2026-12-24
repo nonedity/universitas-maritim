@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Sucky Maritime University Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg mb-gutter-sm">Card</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Modular content containers for news articles, maritime training courses, academic programs, campus facilities, and admin KPI metrics.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-sm">Elevated</h2>
+    <p class="text-body-sm text-on-surface-variant mb-gutter-lg">
+      Standard display card with crisp white surface and subtle border for academic programs, facilities, and featured metrics.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md overflow-hidden shadow-sm flex flex-col"
+      >
+        <div class="h-44 bg-surface-container-low/80 flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">sailing</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <header>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Nautical Science</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Faculty of Maritime Navigation • B.Sc.</p>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            STCW-compliant bridge watchkeeping, celestial navigation, and ECDIS operations for future deck officers.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-sm">Action</h2>
+    <p class="text-body-sm text-on-surface-variant mb-gutter-lg">
+      Card with an explicit footer action row for training courses and news items requiring a direct CTA.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
+      >
+        <div class="flex flex-col gap-gutter-sm">
+          <header>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Basic Safety Training (BST)</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5 Days • IMO STCW A-VI/1</p>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Hands-on sea survival, fire prevention, and elementary first aid at the Sucky Maritime Survival Pool.
+          </p>
+        </div>
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Next Cohort: Jan 18</span>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">View Course</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-sm">Interactive</h2>
+    <p class="text-body-sm text-on-surface-variant mb-gutter-lg">
+      Whole-card clickable container for news feeds and selectable list items.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#news-detail"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm hover:border-primary hover:shadow-md transition-all duration-state-change flex flex-col gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <header>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Campus News • Dec 18, 2026</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mt-gutter-xs">KM Sucky Nusantara Completes Sea Trial</h3>
+        </header>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Our flagship training vessel passed full dynamic positioning and radar calibration ahead of the 2027 cadet voyage.
+        </p>
+      </a>
+    </div>
+  </section>
+
+</body>
+</html>

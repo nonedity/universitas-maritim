@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Content — Sucky Maritime University</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex">
+
+  <!-- Shared Admin Sidebar -->
+  <aside class="hidden lg:flex lg:w-64 bg-surface-container border-r border-outline-variant min-h-screen flex-col justify-between shrink-0">
+    <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Sucky Maritime</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Admin Console</span>
+        </div>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Admin Sidebar">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-manage/AdminManage.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_document</span>
+          <span>Manage Content</span>
+        </a>
+        <a href="../schedule/VesselSchedule.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_boat</span>
+          <span>Public Schedule</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-sm">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+        <span>Public Portal</span>
+      </a>
+      <a href="../admin-login/AdminLogin.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0 bg-gradient-to-br from-surface via-surface to-primary-container/15">
+    <header class="bg-surface-container/85 backdrop-blur-md border-b border-outline-variant/80 px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="admin-menu-btn" type="button" aria-label="Toggle admin sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Content &amp; Fleet Management</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="text-right hidden sm:block">
+          <p class="font-title text-title-md text-on-surface leading-tight">Capt. Rina Kusuma</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Portal Administrator</p>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-lg">RK</span>
+      </div>
+    </header>
+
+    <div id="admin-mobile-nav" hidden class="lg:hidden bg-surface-container border-b border-outline-variant px-gutter-md py-gutter-md">
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Mobile Admin Navigation">
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">Dashboard</a>
+        <a href="../admin-manage/AdminManage.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Manage Content</a>
+        <a href="../admin-login/AdminLogin.html" class="px-gutter-md py-gutter-sm rounded text-error font-label text-label-lg">Sign Out</a>
+      </nav>
+    </div>
+
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Module Tabs -->
+      <div class="flex flex-wrap items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md" role="tablist">
+        <button type="button" data-tab="news" class="tab-btn px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg cursor-pointer">News Articles</button>
+        <button type="button" data-tab="training" class="tab-btn px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low cursor-pointer">Maritime Training</button>
+        <button type="button" data-tab="schedule" class="tab-btn px-gutter-md py-gutter-sm rounded bg-surface-container border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low cursor-pointer">Vessel Schedule</button>
+      </div>
+
+      <!-- TAB 1: NEWS -->
+      <section id="panel-news" class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <div class="xl:col-span-7 bg-surface-container border border-outline-variant rounded-md overflow-x-auto shadow-sm">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">Published News</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">3 Records</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Title</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Category</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Date</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">KM Sucky Nusantara Sea Trial</td>
+                <td class="px-gutter-md py-gutter-md"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Fleet</span></td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 18, 2026</td>
+                <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container-low">Edit</button>
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-error hover:bg-error-container">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Green Shipping Symposium</td>
+                <td class="px-gutter-md py-gutter-md"><span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Research</span></td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 12, 2026</td>
+                <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface hover:bg-surface-container-low">Edit</button>
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-error hover:bg-error-container">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <form class="xl:col-span-5 bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-on-surface">Create / Edit News Article</h2>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Article Title</span>
+            <input type="text" placeholder="Enter headline..." class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Category</span>
+              <select class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+                <option>Fleet</option>
+                <option>Research</option>
+                <option>Campus</option>
+                <option>Training</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Publish Date</span>
+              <input type="date" value="2026-12-24" class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+            </label>
+          </div>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Article Body</span>
+            <textarea rows="4" placeholder="Write article summary and details..." class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+          </label>
+          <button type="button" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 cursor-pointer">Save News Article</button>
+        </form>
+      </section>
+
+      <!-- TAB 2: TRAINING -->
+      <section id="panel-training" hidden class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <div class="xl:col-span-7 bg-surface-container border border-outline-variant rounded-md overflow-x-auto shadow-sm">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">Maritime Training Courses</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">2 Records</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Course</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Code</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Next Cohort</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">Basic Safety Training (BST)</td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface">STCW A-VI/1</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-secondary tabular-nums">Jan 18, 2027</td>
+                <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface">Edit</button>
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-error">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">ECDIS &amp; Radar ARPA</td>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface">IMO 1.27</td>
+                <td class="px-gutter-md py-gutter-md font-body text-body-md text-secondary tabular-nums">Jan 25, 2027</td>
+                <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface">Edit</button>
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-error">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <form class="xl:col-span-5 bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-on-surface">Create / Edit Training Course</h2>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Course Name</span>
+            <input type="text" placeholder="e.g., Basic Safety Training" class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Category</span>
+              <select class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+                <option>Safety &amp; Survival</option>
+                <option>Navigation</option>
+                <option>Engineering</option>
+                <option>Offshore</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">STCW / IMO Code</span>
+              <input type="text" placeholder="STCW A-VI/1" class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-mono text-mono-sm text-on-surface">
+            </label>
+          </div>
+          <button type="button" class="px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90 cursor-pointer">Save Training Course</button>
+        </form>
+      </section>
+
+      <!-- TAB 3: SCHEDULE -->
+      <section id="panel-schedule" hidden class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <div class="xl:col-span-7 bg-surface-container border border-outline-variant rounded-md overflow-x-auto shadow-sm">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-on-surface">Training Vessel Voyages</h2>
+            <span class="font-label text-label-sm text-on-surface-variant">2 Records</span>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Voyage ID</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Vessel</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Status</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface">VOY-2027-01</td>
+                <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">KM Sucky Nusantara</td>
+                <td class="px-gutter-md py-gutter-md"><span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Scheduled</span></td>
+                <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface">Edit</button>
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-error">Delete</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-md py-gutter-md font-mono text-mono-sm text-on-surface">VOY-2027-02</td>
+                <td class="px-gutter-md py-gutter-md font-title text-title-md text-on-surface">KM Samudra Pratama</td>
+                <td class="px-gutter-md py-gutter-md"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sailing</span></td>
+                <td class="px-gutter-md py-gutter-md flex items-center gap-gutter-xs">
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-on-surface">Edit</button>
+                  <button type="button" class="px-2 py-1 rounded border border-outline-variant font-label text-label-sm text-error">Delete</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <form class="xl:col-span-5 bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-on-surface">Schedule Vessel Voyage</h2>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Vessel Name</span>
+            <select class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+              <option>KM Sucky Nusantara</option>
+              <option>KM Samudra Pratama</option>
+              <option>KM Bahari Mandiri</option>
+            </select>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Route</span>
+              <input type="text" placeholder="Jakarta — Surabaya" class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Status</span>
+              <select class="rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+                <option>Scheduled</option>
+                <option>Sailing</option>
+                <option>Maintenance</option>
+                <option>Completed</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" class="px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 cursor-pointer">Save Voyage Schedule</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById('admin-menu-btn')?.addEventListener('click', function () {
+        const m = document.getElementById('admin-mobile-nav');
+        if (m.hasAttribute('hidden')) m.removeAttribute('hidden');
+        else m.setAttribute('hidden', '');
+      });
+
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          tabBtns.forEach((b) => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary');
+          btn.classList.remove('bg-surface-container', 'border', 'border-outline-variant', 'text-on-surface');
+          panels.forEach((p) => {
+            if (p.id === 'panel-' + target) p.removeAttribute('hidden');
+            else p.setAttribute('hidden', '');
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

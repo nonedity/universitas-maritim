@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — Sucky Maritime University Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg mb-gutter-sm">Input Field</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Accessible form controls for portal search bars, admin authentication, and content management forms.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-sm">Text Input</h2>
+    <p class="text-body-sm text-on-surface-variant mb-gutter-lg">
+      Standard labeled input for admin forms and profile fields.
+    </p>
+    <div class="max-w-md flex flex-col gap-gutter-md">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Vessel Name</span>
+        <input
+          type="text"
+          placeholder="e.g., KM Sucky Nusantara"
+          aria-describedby="input-field-text-1-hint"
+          class="w-full rounded border border-outline-variant bg-surface-container px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+        >
+        <span id="input-field-text-1-hint" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Enter official registered vessel name</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-sm">With Leading Icon</h2>
+    <p class="text-body-sm text-on-surface-variant mb-gutter-lg">
+      Used for search inputs across news, training courses, and email login fields.
+    </p>
+    <div class="max-w-md flex flex-col gap-gutter-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Search Portal</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+          <input
+            type="search"
+            placeholder="Search news, courses, or vessels..."
+            class="w-full rounded border border-outline-variant bg-surface-container pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+          >
+        </div>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

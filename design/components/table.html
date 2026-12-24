@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Sucky Maritime University Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg mb-gutter-sm">Table</h1>
+    <p class="text-body-md text-on-surface-variant">
+      Structured data tables for training vessel schedules and admin content management, horizontally scrollable on mobile viewports.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md mb-gutter-sm">Standard</h2>
+    <p class="text-body-sm text-on-surface-variant mb-gutter-lg">
+      Clean, responsive table with subtle row dividers and tabular monospace codes.
+    </p>
+    <!-- COMPONENT: table-standard -->
+    <div
+      data-component-id="table-standard"
+      data-component-type="table"
+      data-component-variant="standard"
+      class="bg-surface-container border border-outline-variant rounded-md overflow-x-auto shadow-sm"
+    >
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-surface-container-low border-b border-outline-variant">
+          <tr>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+              <span data-design-text-token="label-sm">Voyage ID</span>
+            </th>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+              <span data-design-text-token="label-sm">Vessel</span>
+            </th>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+              <span data-design-text-token="label-sm">Route</span>
+            </th>
+            <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">
+              <span data-design-text-token="label-sm">Departure</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant">
+          <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+            <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">
+              <span data-design-text-token="mono-sm">VOY-2027-01</span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+              <span data-design-text-token="body-md">KM Sucky Nusantara</span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">
+              <span data-design-text-token="body-md">Jakarta — Surabaya</span>
+            </td>
+            <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface tabular-nums">
+              <span data-design-text-token="body-md">Jan 14, 2027</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</body>
+</html>

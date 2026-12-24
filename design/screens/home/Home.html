@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Sucky Maritime University</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Shared Public Header -->
+  <header class="sticky top-0 z-40 bg-surface-container border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Sucky Maritime</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">University Portal</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Primary Navigation">
+        <a href="../home/Home.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Home</a>
+        <a href="../profile/Profile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">Profile</a>
+        <a href="../news/News.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">News</a>
+        <a href="../training/MaritimeTraining.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">Maritime Training</a>
+        <a href="../schedule/VesselSchedule.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">Vessel Schedule</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../admin-login/AdminLogin.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+          <span data-design-text-token="label-lg">Admin Portal</span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" hidden class="lg:hidden bg-surface-container border-t border-outline-variant px-gutter-md py-gutter-md">
+      <nav class="flex flex-col gap-gutter-sm" aria-label="Mobile Navigation">
+        <a href="../home/Home.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Home</a>
+        <a href="../profile/Profile.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">Profile</a>
+        <a href="../news/News.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">News</a>
+        <a href="../training/MaritimeTraining.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">Maritime Training</a>
+        <a href="../schedule/VesselSchedule.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">Vessel Schedule</a>
+        <a href="../admin-login/AdminLogin.html" class="px-gutter-md py-gutter-sm rounded border border-outline-variant text-on-surface font-label text-label-lg mt-gutter-xs text-center">Admin Portal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 1. Hero Slider -->
+    <section class="relative bg-on-surface overflow-hidden">
+      <div id="hero-slider" class="relative min-h-96 lg:min-h-[520px] flex items-center">
+        <!-- Slide 1 -->
+        <div class="hero-slide w-full relative min-h-96 lg:min-h-[520px] flex items-center">
+          <img src="../../images/hero_vessel.jpg" alt="KM Sucky Nusantara training vessel sailing at sunrise" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-on-surface/65" aria-hidden="true"></div>
+          <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section w-full">
+            <div class="max-w-2xl flex flex-col gap-gutter-md">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="self-start inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Admissions Open 2027</span>
+              </span>
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+                Charting Excellence in Global Maritime Education
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-md lg:text-body-lg text-on-primary text-pretty">
+                Accredited STCW academic programs, full-mission bridge simulation, and dedicated sea-time aboard our training fleet.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <a href="../profile/Profile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explore Study Programs</span>
+                </a>
+                <a href="../schedule/VesselSchedule.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">View Vessel Schedule</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide hidden w-full relative min-h-96 lg:min-h-[520px] flex items-center">
+          <img src="../../images/hero_bridge.jpg" alt="Maritime cadets operating ship bridge simulator" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-on-surface/65" aria-hidden="true"></div>
+          <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section w-full">
+            <div class="max-w-2xl flex flex-col gap-gutter-md">
+              <span class="self-start inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">STCW Certified Training</span>
+              </span>
+              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+                Full-Mission Bridge &amp; Engine Simulation
+              </h2>
+              <p class="font-body text-body-md lg:text-body-lg text-on-primary text-pretty">
+                Prepare for international watchkeeping certificates with 360-degree visual bridge simulators and ARPA radar labs.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <a href="../training/MaritimeTraining.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+                  <span data-design-text-token="label-lg">Browse Training Courses</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide hidden w-full relative min-h-96 lg:min-h-[520px] flex items-center">
+          <img src="../../images/training_pool.jpg" alt="Cadets in sea survival training pool" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-on-surface/65" aria-hidden="true"></div>
+          <div class="relative z-10 max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section w-full">
+            <div class="max-w-2xl flex flex-col gap-gutter-md">
+              <span class="self-start inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">2027 Fleet Readiness</span>
+              </span>
+              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+                Safety &amp; Sea Survival Excellence
+              </h2>
+              <p class="font-body text-body-md lg:text-body-lg text-on-primary text-pretty">
+                Hands-on Basic Safety Training and offshore emergency response drills in our Olympic-grade maritime survival complex.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <a href="../training/MaritimeTraining.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90">
+                  <span data-design-text-token="label-lg">Register for Cohort</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slider Controls -->
+        <div class="absolute bottom-4 right-4 lg:bottom-8 lg:right-8 z-20 flex items-center gap-gutter-sm">
+          <button id="prev-slide" type="button" aria-label="Previous slide" class="w-10 h-10 rounded-full bg-surface-container/85 backdrop-blur-md border border-surface-container/60 text-on-surface flex items-center justify-center hover:bg-surface-container cursor-pointer shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          </button>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-on-surface/40 backdrop-blur-md">
+            <button type="button" aria-label="Slide 1" class="slide-dot w-2.5 h-2.5 rounded-full bg-primary cursor-pointer" data-index="0"></button>
+            <button type="button" aria-label="Slide 2" class="slide-dot w-2.5 h-2.5 rounded-full bg-surface-container/60 cursor-pointer" data-index="1"></button>
+            <button type="button" aria-label="Slide 3" class="slide-dot w-2.5 h-2.5 rounded-full bg-surface-container/60 cursor-pointer" data-index="2"></button>
+          </div>
+          <button id="next-slide" type="button" aria-label="Next slide" class="w-10 h-10 rounded-full bg-surface-container/85 backdrop-blur-md border border-surface-container/60 text-on-surface flex items-center justify-center hover:bg-surface-container cursor-pointer shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Leadership Welcome & Official Announcements -->
+    <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Rector's Welcome -->
+        <div class="lg:col-span-7 bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg lg:p-gutter-xl flex flex-col sm:flex-row gap-gutter-lg items-start shadow-sm">
+          <img src="../../images/rector_portrait.jpg" alt="Prof. Capt. Hendra Wijaya, Rector of Sucky Maritime University" class="w-28 h-28 sm:w-36 sm:h-36 rounded-md object-cover shrink-0 border border-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container uppercase">Leadership Welcome</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Preparing Resilient Seafarers for Tomorrow's Oceans</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              "At Sucky Maritime University, we unite rigorous academic scholarship with real-world command experience. Every cadet graduates ready to lead safely, sustainably, and ethically across international waters."
+            </p>
+            <div class="pt-gutter-xs">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Prof. Capt. Hendra Wijaya, M.Mar.</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Rector, Sucky Maritime University</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Announcements -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-surface-container/80 via-surface-container-low/80 to-secondary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Announcements</h2>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">3</span>
+            </span>
+          </div>
+          <ul class="flex flex-col divide-y divide-outline-variant">
+            <li class="py-gutter-sm flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Academic</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 22, 2026</span>
+              </div>
+              <a href="../news/News.html" data-design-text-token="title-md" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">Spring 2027 Cadet Admission Registration Opens</a>
+            </li>
+            <li class="py-gutter-sm flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Fleet Notice</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 19, 2026</span>
+              </div>
+              <a href="../schedule/VesselSchedule.html" data-design-text-token="title-md" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">KM Sucky Nusantara Boarding Briefing — Batch 42</a>
+            </li>
+            <li class="pt-gutter-sm flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container">Certification</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Dec 15, 2026</span>
+              </div>
+              <a href="../training/MaritimeTraining.html" data-design-text-token="title-md" class="font-title text-title-md text-on-surface hover:text-primary transition-colors">Updated STCW 2027 Refresher Cohort Dates Published</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Latest News -->
+    <section class="bg-gradient-to-br from-surface-container-low via-primary-container/10 to-secondary-container/15 py-section border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container uppercase">Campus Chronicle</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Latest News</h2>
+          </div>
+          <a href="../news/News.html" class="inline-flex items-center gap-1 font-label text-label-lg text-on-primary-container hover:underline">
+            <span data-design-text-token="label-lg">All News</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <a href="../news/News.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md overflow-hidden shadow-sm hover:border-primary hover:shadow-md transition-all flex flex-col h-full">
+            <img src="../../images/hero_vessel.jpg" alt="Training vessel sea trial" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Fleet • Dec 18, 2026</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">KM Sucky Nusantara Completes Annual Sea Trial</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Flagship training vessel passed dynamic positioning and radar calibration ahead of the 2027 cadet voyage.</p>
+            </div>
+          </a>
+
+          <a href="../news/News.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md overflow-hidden shadow-sm hover:border-primary hover:shadow-md transition-all flex flex-col h-full">
+            <img src="../../images/hero_bridge.jpg" alt="Bridge simulator workshop" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Research • Dec 12, 2026</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Green Shipping Symposium Draws 18 Maritime Academies</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Faculty and industry leaders presented low-emission propulsion research at the coastal auditorium.</p>
+            </div>
+          </a>
+
+          <a href="../news/News.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md overflow-hidden shadow-sm hover:border-primary hover:shadow-md transition-all flex flex-col h-full">
+            <img src="../../images/campus_facility.jpg" alt="New coastal campus wing" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Campus • Dec 05, 2026</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">New Maritime Logistics Wing Opens for 2027 Cohort</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Equipped with port terminal simulation labs and collaborative research studios overlooking the harbor.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Study Programs & Facilities -->
+    <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section flex flex-col gap-section">
+      <!-- Study Programs -->
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary uppercase">Academics</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Study Programs</h2>
+          </div>
+          <a href="../profile/Profile.html" class="inline-flex items-center gap-1 font-label text-label-lg text-on-primary-container hover:underline">
+            <span data-design-text-token="label-lg">Full Curriculum</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Nautical Science</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">B.Sc. • Deck officer watchkeeping, celestial &amp; ECDIS navigation.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <span class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Marine Engineering</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">B.Eng. • Marine propulsion, diesel-electric systems &amp; automation.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Port &amp; Logistics</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">B.Sc. • Terminal operations, maritime law &amp; global supply chains.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+            <span class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined" aria-hidden="true">architecture</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Naval Architecture</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">B.Eng. • Hull hydrodynamics, vessel stability &amp; shipyard design.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Campus Facilities -->
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container uppercase">Infrastructure</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Training Facilities</h2>
+          </div>
+          <a href="../profile/Profile.html#facilities" class="inline-flex items-center gap-1 font-label text-label-lg text-on-primary-container hover:underline">
+            <span data-design-text-token="label-lg">Explore Facilities</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+            <img src="../../images/hero_bridge.jpg" alt="Full-Mission Bridge Simulator" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-1">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">360° Bridge Simulator</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">DNV Class-A certified bridge with ARPA radar and ECDIS consoles.</p>
+            </div>
+          </article>
+
+          <article class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+            <img src="../../images/training_pool.jpg" alt="Marine Survival Pool" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-1">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Marine Survival Complex</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Wave-simulated pool, davit lifeboat launch, and fire-fighting mockups.</p>
+            </div>
+          </article>
+
+          <article class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md overflow-hidden shadow-sm flex flex-col h-full">
+            <img src="../../images/campus_facility.jpg" alt="Campus Harbor and Training Pier" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-1">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Dedicated Training Pier</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Deep-water berth hosting KM Sucky Nusantara and fast rescue craft.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Featured Maritime Training & Upcoming Vessel Schedule -->
+    <section class="bg-gradient-to-br from-surface-container-low via-secondary-container/15 to-primary-container/10 py-section border-y border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col gap-section">
+        <!-- Featured Maritime Training -->
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary uppercase">STCW Short Courses</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Featured Maritime Training</h2>
+            </div>
+            <a href="../training/MaritimeTraining.html" class="inline-flex items-center gap-1 font-label text-label-lg text-on-primary-container hover:underline">
+              <span data-design-text-token="label-lg">All Courses</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Safety &amp; Survival</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Basic Safety Training (BST)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5 Days • IMO STCW A-VI/1 • Sea survival, fire fighting, and first aid.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">Jan 18, 2027</span>
+                <a href="../training/MaritimeTraining.html" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">View Course</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Navigation</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">ECDIS &amp; Radar ARPA</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">4 Days • IMO Model 1.27 • Electronic chart display and collision avoidance.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">Jan 25, 2027</span>
+                <a href="../training/MaritimeTraining.html" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">View Course</a>
+              </footer>
+            </article>
+
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="self-start px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Engineering</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Engine Room Resource Mgmt</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 Days • STCW A-III/1 • Watchkeeping teamwork and fault diagnostics.</p>
+              </div>
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">Feb 02, 2027</span>
+                <a href="../training/MaritimeTraining.html" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">View Course</a>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <!-- Upcoming Training Vessel Schedule -->
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container uppercase">Fleet Operations</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Upcoming Training Vessel Voyages</h2>
+            </div>
+            <a href="../schedule/VesselSchedule.html" class="inline-flex items-center gap-1 font-label text-label-lg text-on-primary-container hover:underline">
+              <span data-design-text-token="label-lg">Full Schedule</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container border border-outline-variant rounded-md overflow-x-auto shadow-sm">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">Voyage ID</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">Vessel</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">Route</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">Departure</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm text-on-surface-variant uppercase">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">VOY-2027-01</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">KM Sucky Nusantara</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">Jakarta — Surabaya</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface tabular-nums">Jan 14, 2027</td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Scheduled</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">VOY-2027-02</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">KM Samudra Pratama</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">Surabaya — Makassar</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface tabular-nums">Jan 22, 2027</td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sailing</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">VOY-2027-03</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">KM Bahari Mandiri</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant">Jakarta — Batam</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface tabular-nums">Feb 05, 2027</td>
+                  <td class="px-gutter-lg py-gutter-md">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Scheduled</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Testimonials -->
+    <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+      <div class="mb-gutter-lg">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container uppercase">Alumni Voices</span>
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Cadet &amp; Alumni Testimonials</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <blockquote class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            "Our six-month sea project aboard KM Sucky Nusantara gave me the bridge confidence I needed to pass my Second Mate exam on the first attempt."
+          </p>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Capt. Dimas Prakoso</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Nautical Science '19 • LNG Carrier Master</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            "The Engine Room Simulator mirrors real offshore vessel emergencies. Every troubleshooting drill directly prepared me for international fleet service."
+          </p>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sari Rahmawati, S.T.</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Marine Engineering '21 • Second Engineer</p>
+          </footer>
+        </blockquote>
+
+        <blockquote class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md h-full">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+            "Strong industry partnerships meant I secured a terminal operations internship at Tanjung Priok before my final semester even concluded."
+          </p>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Bagus Santoso</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Port &amp; Logistics '23 • Terminal Planner</p>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Public Footer with Information System Links -->
+  <footer class="bg-on-surface text-surface border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">anchor</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">Sucky Maritime University</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-surface-container-high">
+          Jl. Pelabuhan Nusantara No. 18, North Jakarta 14310, Indonesia
+        </p>
+        <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-surface-container-high tabular-nums">
+          +62 21 4390 8810 • info@suckymaritime.ac.id
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Portal Navigation</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-surface-container-high">
+          <li><a href="../home/Home.html" class="hover:text-on-primary">Home</a></li>
+          <li><a href="../profile/Profile.html" class="hover:text-on-primary">University Profile</a></li>
+          <li><a href="../news/News.html" class="hover:text-on-primary">News &amp; Updates</a></li>
+          <li><a href="../training/MaritimeTraining.html" class="hover:text-on-primary">Maritime Training</a></li>
+          <li><a href="../schedule/VesselSchedule.html" class="hover:text-on-primary">Training Vessel Schedule</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Information Systems</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-surface-container-high">
+          <li><a href="#siakad" class="hover:text-on-primary inline-flex items-center gap-1"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">school</span> SIAKAD Academic Portal</a></li>
+          <li><a href="#lms" class="hover:text-on-primary inline-flex items-center gap-1"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">laptop_chromebook</span> Maritime E-Learning (LMS)</a></li>
+          <li><a href="#library" class="hover:text-on-primary inline-flex items-center gap-1"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">local_library</span> Digital Maritime Library</a></li>
+          <li><a href="#stcw-verify" class="hover:text-on-primary inline-flex items-center gap-1"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span> STCW Certificate Verification</a></li>
+        </ul>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-primary">Staff &amp; Operations</h3>
+        <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-surface-container-high">
+          <li><a href="../admin-login/AdminLogin.html" class="hover:text-on-primary">Admin Portal Login</a></li>
+          <li><a href="#career" class="hover:text-on-primary">Cadet Placement &amp; Crewing</a></li>
+          <li><a href="#fleet-ops" class="hover:text-on-primary">Fleet Operations Desk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-on-surface-variant py-gutter-md text-center font-body text-body-sm text-surface-container-high">
+      © 2026 Sucky Maritime University. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const heroSlider = document.getElementById('hero-slider');
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.slide-dot');
+      let current = 0;
+      let autoScrollTimer = null;
+      const AUTO_SCROLL_INTERVAL = 6000;
+
+      function showSlide(index) {
+        if (!slides.length) return;
+        current = (index + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('hidden', i !== current));
+        dots.forEach((d, i) => {
+          const isActive = i === current;
+          d.classList.toggle('bg-primary', isActive);
+          d.classList.toggle('bg-surface-container/60', !isActive);
+          if (isActive) {
+            d.setAttribute('aria-current', 'true');
+          } else {
+            d.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      function stopAutoScroll() {
+        if (autoScrollTimer) {
+          clearInterval(autoScrollTimer);
+          autoScrollTimer = null;
+        }
+      }
+
+      function startAutoScroll() {
+        if (slides.length <= 1) return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        stopAutoScroll();
+        autoScrollTimer = setInterval(() => {
+          showSlide(current + 1);
+        }, AUTO_SCROLL_INTERVAL);
+      }
+
+      function goToSlideManual(index) {
+        showSlide(index);
+        startAutoScroll();
+      }
+
+      document.getElementById('prev-slide')?.addEventListener('click', () => goToSlideManual(current - 1));
+      document.getElementById('next-slide')?.addEventListener('click', () => goToSlideManual(current + 1));
+      dots.forEach((d) => d.addEventListener('click', () => goToSlideManual(Number(d.dataset.index))));
+
+      if (heroSlider) {
+        heroSlider.addEventListener('mouseenter', stopAutoScroll);
+        heroSlider.addEventListener('mouseleave', startAutoScroll);
+        heroSlider.addEventListener('focusin', stopAutoScroll);
+        heroSlider.addEventListener('focusout', (e) => {
+          if (!heroSlider.contains(e.relatedTarget)) {
+            startAutoScroll();
+          }
+        });
+      }
+
+      showSlide(0);
+      startAutoScroll();
+    })();
+  </script>
+</body>
+</html>

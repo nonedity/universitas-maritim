@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Sucky Maritime University</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex">
+
+  <!-- Shared Admin Sidebar -->
+  <aside id="admin-sidebar" class="hidden lg:flex lg:w-64 bg-surface-container border-r border-outline-variant min-h-screen flex-col justify-between shrink-0">
+    <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
+        </span>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Sucky Maritime</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary">Admin Console</span>
+        </div>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Admin Sidebar">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../admin-manage/AdminManage.html?tab=news" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          <span>Manage News</span>
+        </a>
+        <a href="../admin-manage/AdminManage.html?tab=training" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span>Maritime Training</span>
+        </a>
+        <a href="../admin-manage/AdminManage.html?tab=schedule" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_boat</span>
+          <span>Vessel Schedule</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-sm">
+      <a href="../home/Home.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+        <span>Public Portal</span>
+      </a>
+      <a href="../admin-login/AdminLogin.html" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-lg">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 flex flex-col min-w-0 bg-gradient-to-br from-surface via-surface to-secondary-container/15">
+    <!-- Top Bar -->
+    <header class="bg-surface-container/85 backdrop-blur-md border-b border-outline-variant/80 px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="admin-menu-btn" type="button" aria-label="Toggle admin sidebar" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant bg-surface-container text-on-surface">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Operations Overview</h1>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="text-right hidden sm:block">
+          <p class="font-title text-title-md text-on-surface leading-tight">Capt. Rina Kusuma</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Portal Administrator</p>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label text-label-lg">RK</span>
+      </div>
+    </header>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div id="admin-mobile-nav" hidden class="lg:hidden bg-surface-container border-b border-outline-variant px-gutter-md py-gutter-md">
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Mobile Admin Navigation">
+        <a href="../admin-dashboard/AdminDashboard.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">Dashboard</a>
+        <a href="../admin-manage/AdminManage.html" class="px-gutter-md py-gutter-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg">Manage Content</a>
+        <a href="../admin-login/AdminLogin.html" class="px-gutter-md py-gutter-sm rounded text-error font-label text-label-lg">Sign Out</a>
+      </nav>
+    </div>
+
+    <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg">
+        <article class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Published News</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums">42</p>
+          <span class="font-body text-body-sm text-secondary">+4 this month</span>
+        </article>
+        <article class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Active Training Courses</span>
+          <p class="font-headline text-headline-lg text-primary tabular-nums">14</p>
+          <span class="font-body text-body-sm text-on-surface-variant">STCW &amp; OPITO certified</span>
+        </article>
+        <article class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-secondary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Q1 Scheduled Voyages</span>
+          <p class="font-headline text-headline-lg text-secondary tabular-nums">6</p>
+          <span class="font-body text-body-sm text-on-surface-variant">3 training vessels</span>
+        </article>
+        <article class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">Cadets Embarked</span>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums">310</p>
+          <span class="font-body text-body-sm text-secondary">96% berth utilization</span>
+        </article>
+      </section>
+
+      <!-- Quick Actions & Upcoming Voyages -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <section class="xl:col-span-8 bg-surface-container border border-outline-variant rounded-md overflow-hidden shadow-sm">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface">Upcoming Vessel Departures</h2>
+            <a href="../admin-manage/AdminManage.html" class="font-label text-label-lg text-primary hover:underline">Manage All</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Voyage</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Vessel</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Departure</th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-sm text-on-surface-variant uppercase">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">VOY-2027-01</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">KM Sucky Nusantara</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface tabular-nums">Jan 14, 2027</td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Scheduled</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">VOY-2027-02</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">KM Samudra Pratama</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface tabular-nums">Jan 22, 2027</td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sailing</span></td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums">VOY-2027-03</td>
+                  <td class="px-gutter-lg py-gutter-md font-title text-title-md text-on-surface">KM Bahari Mandiri</td>
+                  <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface tabular-nums">Feb 05, 2027</td>
+                  <td class="px-gutter-lg py-gutter-md"><span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Scheduled</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="xl:col-span-4 bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface">Quick Actions</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="../admin-manage/AdminManage.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span>Publish News Article</span>
+            </a>
+            <a href="../admin-manage/AdminManage.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-secondary text-on-secondary font-label text-label-lg hover:opacity-90">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+              <span>Add Training Cohort</span>
+            </a>
+            <a href="../admin-manage/AdminManage.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded border border-outline-variant bg-surface-container text-on-surface font-label text-label-lg hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_boat</span>
+              <span>Schedule Vessel Voyage</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('admin-menu-btn')?.addEventListener('click', function () {
+      const m = document.getElementById('admin-mobile-nav');
+      if (m.hasAttribute('hidden')) m.removeAttribute('hidden');
+      else m.setAttribute('hidden', '');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Sucky Maritime University</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-surface via-primary-container/25 to-secondary-container/25 text-on-surface font-body min-h-screen flex flex-col justify-center items-center p-gutter-md lg:p-gutter-xl">
+
+  <main class="w-full max-w-md flex flex-col gap-gutter-lg">
+    <div class="flex flex-col items-center text-center gap-gutter-sm">
+      <a href="../home/Home.html" class="w-12 h-12 rounded-md bg-gradient-to-br from-primary to-on-primary-container text-on-primary flex items-center justify-center shadow-sm">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">anchor</span>
+      </a>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Admin Portal Sign In</h1>
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sucky Maritime University • Staff &amp; Operations</p>
+    </div>
+
+    <div class="bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/15 backdrop-blur-md border border-outline-variant/80 rounded-md p-gutter-lg lg:p-gutter-xl shadow-md flex flex-col gap-gutter-lg">
+      <form action="../admin-dashboard/AdminDashboard.html" method="get" class="flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">University Email</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">mail</span>
+            <input type="email" required placeholder="admin@suckymaritime.ac.id" class="w-full rounded border border-outline-variant bg-surface-container pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-on-surface-variant pointer-events-none" aria-hidden="true">lock</span>
+            <input id="admin-password" type="password" required placeholder="Enter your password" autocomplete="current-password" class="w-full rounded border border-outline-variant bg-surface-container pl-10 pr-10 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <button id="toggle-pw" type="button" aria-label="Show password" class="absolute right-3 text-on-surface-variant hover:text-on-surface cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+            <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Keep me signed in</span>
+          </label>
+          <a href="#reset" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">Forgot password?</a>
+        </div>
+
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change cursor-pointer mt-gutter-xs">
+          <span data-design-text-token="label-lg">Sign In to Dashboard</span>
+        </button>
+      </form>
+
+      <div class="pt-gutter-md border-t border-outline-variant text-center">
+        <a href="../home/Home.html" class="inline-flex items-center gap-1 font-label text-label-lg text-secondary hover:underline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Return to Public Portal</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('toggle-pw')?.addEventListener('click', function () {
+      const pw = document.getElementById('admin-password');
+      const isPw = pw.type === 'password';
+      pw.type = isPw ? 'text' : 'password';
+      this.querySelector('span').textContent = isPw ? 'visibility_off' : 'visibility';
+    });
+  </script>
+</body>
+</html>
