@@ -79,8 +79,12 @@
         <section class="flex flex-col gap-gutter-md rounded-md border border-outline-variant/80 bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/20 p-gutter-lg shadow-sm backdrop-blur-md xl:col-span-4">
             <h2 class="font-headline text-headline-sm text-on-surface">Quick Actions</h2>
             <div class="flex flex-col gap-gutter-sm">
+                <x-ui.button :href="route('admin.posts.index')" class="w-full">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+                    <span>Manage Posts</span>
+                </x-ui.button>
                 @if (auth()->user()->role === \App\Enums\UserRole::Admin)
-                    <x-ui.button :href="route('admin.users.index')" class="w-full">
+                    <x-ui.button :href="route('admin.users.index')" variant="secondary" class="w-full">
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
                         <span>Manage Users</span>
                     </x-ui.button>

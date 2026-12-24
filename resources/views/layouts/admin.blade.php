@@ -2,6 +2,7 @@
     $user = auth()->user();
     $navItems = [
         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard', 'icon' => 'dashboard'],
+        ['label' => 'Manage Posts', 'route' => 'admin.posts.index', 'active' => 'admin.posts.*', 'icon' => 'newspaper'],
     ];
 
     if ($user->role === \App\Enums\UserRole::Admin) {
