@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" role="img" aria-label="Training vessel sailing at sunrise">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#142f38"/>
+      <stop offset="0.55" stop-color="#3c5b57"/>
+      <stop offset="1" stop-color="#d87335"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6f54"/>
+      <stop offset="1" stop-color="#0d2731"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26323c"/>
+      <stop offset="1" stop-color="#111820"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe1bd" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#f5a15c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="800" fill="url(#sky)"/>
+  <circle cx="1120" cy="420" r="250" fill="url(#sunGlow)"/>
+  <circle cx="1120" cy="420" r="72" fill="#ffd6a5"/>
+  <path d="M0 470 C220 440 360 500 560 472 C760 444 950 500 1160 468 C1330 442 1480 480 1600 460 L1600 800 L0 800 Z" fill="url(#sea)"/>
+  <path d="M0 520 C190 492 350 552 560 520 C780 486 990 552 1200 516 C1370 488 1500 520 1600 506 L1600 560 C1440 574 1300 544 1160 562 C950 590 760 548 560 572 C350 598 180 556 0 580 Z" fill="#2f8a69" opacity="0.45"/>
+  <path d="M0 620 C250 590 430 646 680 616 C930 586 1100 648 1340 612 C1460 594 1540 606 1600 600 L1600 660 C1420 674 1300 646 1120 664 C900 686 720 642 520 668 C330 692 160 662 0 676 Z" fill="#4ea582" opacity="0.3"/>
+  <g>
+    <path d="M480 540 L1120 540 L1060 635 L550 635 Z" fill="url(#hull)"/>
+    <path d="M480 540 L1120 540 L1102 572 L502 572 Z" fill="#c2500f"/>
+    <rect x="690" y="444" width="290" height="96" rx="5" fill="#eef3f1"/>
+    <rect x="706" y="458" width="36" height="26" rx="3" fill="#2c5764"/>
+    <rect x="754" y="458" width="36" height="26" rx="3" fill="#2c5764"/>
+    <rect x="802" y="458" width="36" height="26" rx="3" fill="#2c5764"/>
+    <rect x="850" y="458" width="36" height="26" rx="3" fill="#2c5764"/>
+    <rect x="898" y="458" width="36" height="26" rx="3" fill="#2c5764"/>
+    <rect x="946" y="458" width="20" height="26" rx="3" fill="#2c5764"/>
+    <rect x="814" y="496" width="64" height="44" rx="3" fill="#d9e5e2"/>
+    <rect x="735" y="394" width="150" height="50" rx="5" fill="#ffffff"/>
+    <rect x="750" y="406" width="28" height="18" rx="2" fill="#315c67"/>
+    <rect x="786" y="406" width="28" height="18" rx="2" fill="#315c67"/>
+    <rect x="822" y="406" width="28" height="18" rx="2" fill="#315c67"/>
+    <rect x="908" y="360" width="54" height="84" rx="4" fill="#2b3d48"/>
+    <rect x="908" y="360" width="54" height="20" rx="4" fill="#c2500f"/>
+    <rect x="785" y="322" width="8" height="122" fill="#dfe8e6"/>
+    <rect x="793" y="330" width="88" height="5" fill="#dfe8e6"/>
+    <path d="M880 334 L1030 334 L880 376 Z" fill="#b8c9c5"/>
+    <rect x="700" y="534" width="310" height="6" fill="#f2f5f4"/>
+  </g>
+  <path d="M1030 690 C1130 674 1250 704 1360 690" stroke="#ffd6a5" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.55"/>
+  <path d="M930 726 C1030 710 1150 740 1260 726" stroke="#ffd6a5" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.35"/>
+  <g fill="#0e2a32" opacity="0.7">
+    <path d="M180 250 q18 -14 36 0 q18 -10 36 0 q-36 12 -72 0Z"/>
+    <path d="M1310 210 q15 -12 30 0 q15 -8 30 0 q-30 10 -60 0Z"/>
+  </g>
+</svg>

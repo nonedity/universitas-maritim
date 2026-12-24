@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Avatar of Bagus Santoso">
+  <rect width="200" height="200" fill="#2b4d59"/>
+  <circle cx="156" cy="46" r="44" fill="#ffffff" opacity="0.1"/>
+  <circle cx="100" cy="78" r="34" fill="#e9b58f"/>
+  <path d="M68 72 C72 40 128 40 132 72 C116 58 84 58 68 72 Z" fill="#1f2933"/>
+  <path d="M42 200 C48 148 72 130 100 130 C128 130 152 148 158 200 Z" fill="#1f6f54"/>
+  <path d="M100 130 L86 170 L100 200 L114 170 Z" fill="#ffffff"/>
+  <text x="100" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">BS</text>
+</svg>

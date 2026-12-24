@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Portrait of the Rector">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe4d3"/>
+      <stop offset="1" stop-color="#f2c4a4"/>
+    </linearGradient>
+    <linearGradient id="uniform" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#213643"/>
+      <stop offset="1" stop-color="#101f29"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="490" cy="110" r="90" fill="#ffffff" opacity="0.22"/>
+  <path d="M80 600 C90 470 180 418 300 418 C420 418 510 470 520 600 Z" fill="url(#uniform)"/>
+  <path d="M235 430 L300 520 L365 430 L340 415 L300 468 L260 415 Z" fill="#ffffff"/>
+  <path d="M215 465 L300 600 L385 465 L365 455 L300 548 L235 455 Z" fill="#c2500f" opacity="0.9"/>
+  <rect x="262" y="330" width="76" height="100" rx="34" fill="#d9a17e"/>
+  <ellipse cx="300" cy="260" rx="100" ry="122" fill="#e3b08d"/>
+  <path d="M200 240 C200 150 260 110 310 112 C380 114 415 170 404 240 C388 206 360 190 324 192 C288 194 242 202 200 240 Z" fill="#2d3b45"/>
+  <path d="M170 190 C210 120 360 90 450 165 L455 205 C360 160 250 170 190 240 Z" fill="#162833"/>
+  <path d="M190 186 C250 140 350 130 430 170" stroke="#c2500f" stroke-width="12" fill="none"/>
+  <circle cx="430" cy="184" r="13" fill="#ffd6a5"/>
+  <g fill="#26353f">
+    <ellipse cx="262" cy="255" rx="11" ry="9"/>
+    <ellipse cx="338" cy="255" rx="11" ry="9"/>
+    <path d="M236 242 q26 -13 48 -2 M316 240 q24 -10 48 2" stroke="#26353f" stroke-width="7" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M300 270 L292 310 L308 312" stroke="#b77e5e" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M268 338 q32 18 64 0" stroke="#8f5e4b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <g fill="#213643">
+    <path d="M178 390 L240 370 L250 420 L210 438 Z"/>
+    <path d="M422 390 L360 370 L350 420 L390 438 Z"/>
+  </g>
+  <g fill="#ffd6a5">
+    <rect x="208" y="494" width="26" height="8" rx="4"/>
+    <rect x="208" y="516" width="26" height="8" rx="4"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Avatar of Capt. Dimas Prakoso">
+  <rect width="200" height="200" fill="#1f6f54"/>
+  <circle cx="160" cy="40" r="46" fill="#ffffff" opacity="0.12"/>
+  <circle cx="100" cy="78" r="34" fill="#f1c6a4"/>
+  <path d="M42 200 C48 148 72 130 100 130 C128 130 152 148 158 200 Z" fill="#1f2933"/>
+  <path d="M100 130 L86 170 L100 200 L114 170 Z" fill="#ffffff"/>
+  <path d="M100 150 L108 200 H92 Z" fill="#c2500f"/>
+  <text x="100" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">DP</text>
+</svg>

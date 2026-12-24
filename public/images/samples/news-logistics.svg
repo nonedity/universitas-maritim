@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" role="img" aria-label="Maritime logistics wing overlooking a container port">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3e7"/>
+      <stop offset="0.55" stop-color="#ffd9bd"/>
+      <stop offset="1" stop-color="#e79a67"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b8275"/>
+      <stop offset="1" stop-color="#17434c"/>
+    </linearGradient>
+    <linearGradient id="crane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c2500f"/>
+      <stop offset="1" stop-color="#8a3608"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="800" fill="url(#sky)"/>
+  <circle cx="1250" cy="250" r="86" fill="#fff3d9" opacity="0.85"/>
+  <rect x="0" y="500" width="1600" height="300" fill="url(#water)"/>
+  <path d="M0 550 C220 520 400 570 620 540 C840 510 1040 570 1260 536 C1420 512 1520 530 1600 520 L1600 580 C1420 596 1280 566 1100 588 C880 614 700 566 500 592 C320 614 160 584 0 600 Z" fill="#65b3a2" opacity="0.3"/>
+  <g>
+    <rect x="110" y="430" width="680" height="130" rx="10" fill="#1f2933"/>
+    <rect x="110" y="430" width="680" height="28" fill="#c2500f"/>
+    <g fill="#ffd7bd"><rect x="150" y="482" width="60" height="34" rx="4"/><rect x="230" y="482" width="60" height="34" rx="4"/><rect x="310" y="482" width="60" height="34" rx="4"/><rect x="390" y="482" width="60" height="34" rx="4"/><rect x="470" y="482" width="60" height="34" rx="4"/></g>
+    <g fill="#d1f7e5"><rect x="570" y="482" width="60" height="34" rx="4"/><rect x="650" y="482" width="60" height="34" rx="4"/></g>
+  </g>
+  <g stroke="url(#crane)" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M990 560 V280 H1180 L1070 200 H860 L990 280"/>
+    <path d="M860 200 V560 M1150 200 V560"/>
+    <path d="M930 560 H1220"/>
+  </g>
+  <line x1="1110" y1="300" x2="1110" y2="420" stroke="#5e3a22" stroke-width="6"/>
+  <rect x="1060" y="420" width="100" height="62" rx="4" fill="#1f6f54"/>
+  <g>
+    <rect x="40" y="610" width="180" height="88" rx="6" fill="#c2500f"/>
+    <rect x="235" y="610" width="180" height="88" rx="6" fill="#1f6f54"/>
+    <rect x="430" y="610" width="180" height="88" rx="6" fill="#f3d7c3"/>
+    <rect x="625" y="610" width="180" height="88" rx="6" fill="#2f5764"/>
+    <g stroke="#00000022" stroke-width="3"><path d="M80 610 V698 M120 610 V698 M160 610 V698 M275 610 V698 M315 610 V698 M355 610 V698 M470 610 V698 M510 610 V698 M550 610 V698 M665 610 V698 M705 610 V698 M745 610 V698"/></g>
+  </g>
+  <g fill="#0f3941" opacity="0.55">
+    <path d="M1180 680 q28 -14 56 0 q28 -12 56 0 q-56 16 -112 0Z"/>
+    <path d="M1330 720 q24 -12 48 0 q24 -10 48 0 q-48 14 -96 0Z"/>
+  </g>
+</svg>

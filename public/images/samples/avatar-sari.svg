@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Avatar of Sari Rahmawati">
+  <rect width="200" height="200" fill="#c2500f"/>
+  <circle cx="40" cy="40" r="46" fill="#ffffff" opacity="0.14"/>
+  <circle cx="100" cy="78" r="34" fill="#f1c6a4"/>
+  <path d="M64 78 C64 40 136 40 136 78 C120 60 80 60 64 78 Z" fill="#2b2523"/>
+  <path d="M42 200 C48 148 72 130 100 130 C128 130 152 148 158 200 Z" fill="#1f6f54"/>
+  <path d="M100 130 L86 170 L100 200 L114 170 Z" fill="#ffeadb"/>
+  <text x="100" y="192" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">SR</text>
+</svg>
