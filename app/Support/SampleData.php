@@ -252,7 +252,7 @@ final class SampleData
                 'departs_at' => '2027-01-22 07:00:00',
                 'returns_at' => '2027-02-02 17:00:00',
                 'quota' => 95,
-                'status' => 'sailing',
+                'status' => 'scheduled',
             ],
             [
                 'id' => 3,
