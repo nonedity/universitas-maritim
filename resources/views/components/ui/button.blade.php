@@ -12,6 +12,7 @@
         'primary' => 'bg-primary text-on-primary hover:opacity-90',
         'secondary' => 'bg-secondary text-on-secondary hover:opacity-90',
         'outline' => 'border border-outline-variant bg-surface-container text-on-surface hover:bg-surface-container-low',
+        'danger' => 'bg-error text-on-error hover:opacity-90',
     ];
 
     $classes = $base.' '.($sizes[$size] ?? $sizes['md']).' '.($variants[$variant] ?? $variants['primary']);

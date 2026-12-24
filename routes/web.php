@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\FacilityController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MaritimeTrainingController;
@@ -24,3 +27,21 @@ Route::get('/trainings', [MaritimeTrainingController::class, 'index'])->name('tr
 Route::get('/trainings/{slug}', [MaritimeTrainingController::class, 'show'])->name('training.show');
 
 Route::get('/ship-schedules', [ShipScheduleController::class, 'index'])->name('schedules.index');
+
+Route::middleware('guest')->group(function () {
+    Route::get('/admin/login', [AuthenticatedSessionController::class, 'create'])->name('login');
+    Route::post('/admin/login', [AuthenticatedSessionController::class, 'store'])->name('login.store');
+});
+
+Route::post('/admin/logout', [AuthenticatedSessionController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
+
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::redirect('/', '/admin/dashboard')->name('home');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('users', UserController::class)->except(['show']);
+    });
+});
