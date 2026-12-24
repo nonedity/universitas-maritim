@@ -84,7 +84,15 @@
                     <span>Manage Posts</span>
                 </x-ui.button>
                 @if (auth()->user()->role === \App\Enums\UserRole::Admin)
-                    <x-ui.button :href="route('admin.users.index')" variant="secondary" class="w-full">
+                    <x-ui.button :href="route('admin.maritime-courses.index')" variant="secondary" class="w-full">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+                        <span>Manage Training</span>
+                    </x-ui.button>
+                    <x-ui.button :href="route('admin.ship-schedules.index')" variant="secondary" class="w-full">
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_boat</span>
+                        <span>Manage Schedules</span>
+                    </x-ui.button>
+                    <x-ui.button :href="route('admin.users.index')" variant="outline" class="w-full">
                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
                         <span>Manage Users</span>
                     </x-ui.button>

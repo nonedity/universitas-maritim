@@ -6,6 +6,8 @@
     ];
 
     if ($user->role === \App\Enums\UserRole::Admin) {
+        $navItems[] = ['label' => 'Maritime Training', 'route' => 'admin.maritime-courses.index', 'active' => 'admin.maritime-courses.*', 'icon' => 'school'];
+        $navItems[] = ['label' => 'Vessel Schedule', 'route' => 'admin.ship-schedules.index', 'active' => 'admin.ship-schedules.*', 'icon' => 'directions_boat'];
         $navItems[] = ['label' => 'Manage Users', 'route' => 'admin.users.index', 'active' => 'admin.users.*', 'icon' => 'group'];
     }
 

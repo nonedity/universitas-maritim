@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MaritimeCourseController as AdminMaritimeCourseController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
+use App\Http\Controllers\Admin\ShipScheduleController as AdminShipScheduleController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\FacilityController;
@@ -47,6 +49,12 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     });
 
     Route::middleware('role:admin')->group(function () {
+        Route::resource('maritime-courses', AdminMaritimeCourseController::class)
+            ->parameters(['maritime-courses' => 'maritimeCourse'])
+            ->except(['show']);
+        Route::resource('ship-schedules', AdminShipScheduleController::class)
+            ->parameters(['ship-schedules' => 'shipSchedule'])
+            ->except(['show']);
         Route::resource('users', UserController::class)->except(['show']);
     });
 });
