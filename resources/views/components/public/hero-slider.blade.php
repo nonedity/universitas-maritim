@@ -12,21 +12,26 @@
                 active: 0,
                 count: {{ $slideCount }},
                 timer: null,
+                paused: false,
                 init() {
-                    if (this.count > 1 && ! window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                        this.start();
-                    }
+                    this.start();
                 },
                 destroy() {
                     this.stop();
                 },
+                canAutoPlay() {
+                    return this.count > 1
+                        && ! this.paused
+                        && ! window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                },
                 start() {
                     this.stop();
-                    if (this.count > 1 && ! window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                        this.timer = setInterval(() => {
-                            this.active = (this.active + 1) % this.count;
-                        }, 6000);
+                    if (! this.canAutoPlay()) {
+                        return;
                     }
+                    this.timer = setInterval(() => {
+                        this.active = (this.active + 1) % this.count;
+                    }, 5000);
                 },
                 stop() {
                     if (this.timer) {
@@ -34,15 +39,23 @@
                         this.timer = null;
                     }
                 },
+                pause() {
+                    this.paused = true;
+                    this.stop();
+                },
+                resume() {
+                    this.paused = false;
+                    this.start();
+                },
                 goTo(index) {
                     this.active = (index + this.count) % this.count;
                     this.start();
                 }
             }"
-            @mouseenter="stop()"
-            @mouseleave="start()"
-            @focusin="stop()"
-            @focusout="if (! $el.contains($event.relatedTarget)) start()"
+            @mouseenter="pause()"
+            @mouseleave="resume()"
+            @focusin="pause()"
+            @focusout="if (! $el.contains($event.relatedTarget)) resume()"
         >
             @foreach ($slides as $index => $slide)
                 <div
