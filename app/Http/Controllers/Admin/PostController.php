@@ -21,15 +21,8 @@ class PostController extends Controller
 
         $posts = Post::query()
             ->with('user')
-            ->when($query !== '', function ($queryBuilder) use ($query): void {
-                $queryBuilder->where(function ($nested) use ($query): void {
-                    $nested->whereLike('title', '%'.$query.'%')
-                        ->orWhereLike('excerpt', '%'.$query.'%')
-                        ->orWhereLike('body', '%'.$query.'%');
-                });
-            })
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+            ->when($query !== '', fn ($builder) => $builder->search($query))
+            ->latestFirst()
             ->paginate(10)
             ->withQueryString();
 

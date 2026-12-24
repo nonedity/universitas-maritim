@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\PostType;
-use App\Enums\ShipScheduleStatus;
 use App\Http\Controllers\Controller;
 use App\Models\MaritimeCourse;
 use App\Models\Post;
@@ -18,23 +17,20 @@ class DashboardController extends Controller
         return view('admin.dashboard', [
             'stats' => [
                 'news' => Post::query()
-                    ->where('type', PostType::News->value)
-                    ->whereNotNull('published_at')
+                    ->ofType(PostType::News)
+                    ->published()
                     ->count(),
                 'courses' => MaritimeCourse::query()
-                    ->where('is_published', true)
+                    ->published()
                     ->count(),
                 'schedules' => ShipSchedule::query()
-                    ->whereIn('status', [
-                        ShipScheduleStatus::Scheduled->value,
-                        ShipScheduleStatus::Sailing->value,
-                    ])
+                    ->active()
                     ->count(),
                 'users' => User::query()->count(),
             ],
             'upcomingSchedules' => ShipSchedule::query()
                 ->with('maritimeCourse')
-                ->where('departs_at', '>=', now())
+                ->upcoming()
                 ->orderBy('departs_at')
                 ->take(5)
                 ->get(),

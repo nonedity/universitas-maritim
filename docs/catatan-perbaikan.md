@@ -1,5 +1,11 @@
 # Catatan Perbaikan
 
+## 24 Desember 2026 — Audit backend: kebersihan gambar dan duplikasi
+
+- **Masalah:** Menghapus user ikut menghapus post lewat cascade database, tetapi file gambar post tertinggal di storage. Aturan validasi unggahan, `authorize()`, filter pencarian, dan opsi status jadwal juga ditulis berulang di banyak file.
+- **Perbaikan:** `UserController@destroy` menghapus gambar post user saat user dihapus, `ImageStorage` melewati aset bawaan `images/...`, aturan unggahan dan otorisasi admin dipusatkan di `AdminRequest`, query berulang dipindah ke scope model, dan opsi status memakai `ShipScheduleStatus::options()`.
+- **Alasan:** Mencegah file yatim di storage, menjaga validasi unggahan tetap konsisten, dan mengurangi risiko aturan/filter yang berbeda antar halaman publik dan admin.
+
 ## 24 Desember 2026 — Status jadwal kapal di masa depan
 
 - **Masalah:** `SampleData::shipSchedules()` menandai jadwal KM Samudra Pratama yang berangkat 22 Januari 2027 dengan status `sailing`, padahal keberangkatannya masih di masa depan.

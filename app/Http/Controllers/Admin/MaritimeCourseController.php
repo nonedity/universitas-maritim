@@ -22,8 +22,8 @@ class MaritimeCourseController extends Controller
         $category = trim((string) ($filters['category'] ?? ''));
 
         $courses = MaritimeCourse::query()
-            ->when($query !== '', fn ($builder) => $builder->whereLike('name', '%'.$query.'%'))
-            ->when($category !== '', fn ($builder) => $builder->where('category', $category))
+            ->when($query !== '', fn ($builder) => $builder->search($query))
+            ->when($category !== '', fn ($builder) => $builder->inCategory($category))
             ->orderBy('name')
             ->paginate(10)
             ->withQueryString();

@@ -6,14 +6,12 @@ use App\Enums\ShipScheduleStatus;
 use App\Http\Requests\IndexShipScheduleRequest;
 use App\Models\ShipSchedule;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Carbon;
 
 class ShipScheduleController extends Controller
 {
     public function index(IndexShipScheduleRequest $request): View
     {
-        $baseQuery = ShipSchedule::query()
-            ->where('departs_at', '>=', now());
+        $baseQuery = ShipSchedule::query()->upcoming();
 
         $total = (clone $baseQuery)->count();
 
@@ -23,23 +21,15 @@ class ShipScheduleController extends Controller
             $monthOptions[$schedule->departs_at->format('Y-m')] ??= $schedule->departs_at->format('F Y');
         }
 
-        $statusOptions = ['' => 'All Statuses'];
-
-        foreach (ShipScheduleStatus::cases() as $statusCase) {
-            $statusOptions[$statusCase->value] = ucfirst($statusCase->value);
-        }
+        $statusOptions = ['' => 'All Statuses'] + ShipScheduleStatus::options();
 
         $filters = $request->validated();
         $month = (string) ($filters['month'] ?? '');
         $status = (string) ($filters['status'] ?? '');
 
         $schedules = $baseQuery
-            ->when($month !== '', function ($builder) use ($month): void {
-                $start = Carbon::createFromFormat('Y-m-d', $month.'-01')->startOfDay();
-
-                $builder->whereBetween('departs_at', [$start, $start->copy()->endOfMonth()]);
-            })
-            ->when($status !== '', fn ($builder) => $builder->where('status', $status))
+            ->when($month !== '', fn ($builder) => $builder->inMonth($month))
+            ->when($status !== '', fn ($builder) => $builder->withStatus($status))
             ->orderBy('departs_at')
             ->orderBy('id')
             ->paginate(10)

@@ -382,6 +382,30 @@ class AdminContentModuleTest extends TestCase
         $this->assertSame(asset('images/samples/avatar-dimas.svg'), $testimonial->image_url);
     }
 
+    public function test_invalid_image_uploads_are_rejected(): void
+    {
+        $this->fakeDisk();
+        $admin = User::factory()->admin()->create();
+        $payload = [
+            'name' => 'Rejected Facility',
+            'description' => 'Facility with an invalid upload.',
+        ];
+
+        $this->actingAs($admin)
+            ->post(route('admin.facilities.store'), $payload + [
+                'image' => UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'),
+            ])
+            ->assertSessionHasErrors('image');
+
+        $this->actingAs($admin)
+            ->post(route('admin.facilities.store'), $payload + [
+                'image' => UploadedFile::fake()->image('huge.jpg', 100, 100)->size(2049),
+            ])
+            ->assertSessionHasErrors('image');
+
+        $this->assertDatabaseMissing('facilities', ['name' => 'Rejected Facility']);
+    }
+
     private function fakeDisk(): void
     {
         config(['filesystems.default' => 'public']);

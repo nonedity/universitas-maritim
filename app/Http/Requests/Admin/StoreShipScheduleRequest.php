@@ -3,17 +3,10 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\ShipScheduleStatus;
-use App\Enums\UserRole;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class StoreShipScheduleRequest extends FormRequest
+class StoreShipScheduleRequest extends AdminRequest
 {
-    public function authorize(): bool
-    {
-        return $this->user()?->role === UserRole::Admin;
-    }
-
     public function rules(): array
     {
         return [

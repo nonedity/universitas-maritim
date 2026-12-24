@@ -3,8 +3,10 @@
 namespace Tests\Feature;
 
 use App\Enums\UserRole;
+use App\Models\Post;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class UserManagementTest extends TestCase
@@ -80,5 +82,28 @@ class UserManagementTest extends TestCase
             ->assertRedirect(route('admin.users.index'));
 
         $this->assertDatabaseMissing('users', ['id' => $user->id]);
+    }
+
+    public function test_deleting_user_removes_post_images(): void
+    {
+        $disk = config('filesystems.default');
+        Storage::fake($disk);
+        Storage::disk($disk)->put('posts/editor-article.jpg', 'image');
+
+        $admin = User::factory()->admin()->create();
+        $editor = User::factory()->editor()->create();
+        $post = Post::factory()->create([
+            'user_id' => $editor->id,
+            'title' => 'Editor Article',
+            'slug' => 'editor-article',
+            'image_path' => 'posts/editor-article.jpg',
+        ]);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.users.destroy', $editor))
+            ->assertRedirect(route('admin.users.index'));
+
+        $this->assertDatabaseMissing('posts', ['id' => $post->id]);
+        Storage::disk($disk)->assertMissing('posts/editor-article.jpg');
     }
 }

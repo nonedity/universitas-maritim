@@ -3,17 +3,11 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\UserRole;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 
-class UpdateUserRequest extends FormRequest
+class UpdateUserRequest extends AdminRequest
 {
-    public function authorize(): bool
-    {
-        return $this->user()?->role === UserRole::Admin;
-    }
-
     public function rules(): array
     {
         return [

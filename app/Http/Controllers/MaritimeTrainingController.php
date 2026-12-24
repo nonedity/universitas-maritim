@@ -10,15 +10,15 @@ class MaritimeTrainingController extends Controller
 {
     public function index(IndexTrainingRequest $request): View
     {
-        $baseQuery = MaritimeCourse::query()->where('is_published', true);
+        $baseQuery = MaritimeCourse::query()->published();
 
         $total = (clone $baseQuery)->count();
 
         $categories = (clone $baseQuery)
+            ->select('category')
+            ->distinct()
             ->orderBy('category')
-            ->pluck('category')
-            ->unique()
-            ->values();
+            ->pluck('category');
 
         $categoryOptions = ['' => 'All Categories'] + $categories
             ->mapWithKeys(fn (string $category): array => [$category => $category])
@@ -29,8 +29,8 @@ class MaritimeTrainingController extends Controller
         $category = (string) ($filters['category'] ?? '');
 
         $courses = $baseQuery
-            ->when($query !== '', fn ($builder) => $builder->whereLike('name', "%{$query}%"))
-            ->when($category !== '', fn ($builder) => $builder->where('category', $category))
+            ->when($query !== '', fn ($builder) => $builder->search($query))
+            ->when($category !== '', fn ($builder) => $builder->inCategory($category))
             ->orderBy('id')
             ->paginate(9)
             ->withQueryString();
@@ -47,8 +47,8 @@ class MaritimeTrainingController extends Controller
     public function show(string $slug): View
     {
         $course = MaritimeCourse::query()
+            ->published()
             ->where('slug', $slug)
-            ->where('is_published', true)
             ->firstOrFail();
 
         return view('public.training.show', [

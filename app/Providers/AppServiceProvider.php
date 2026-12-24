@@ -25,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
         View::composer('layouts.public', function (ViewInstance $view): void {
             $view->with(
                 'siteLinks',
-                SiteLink::query()->orderBy('sort_order')->orderBy('id')->get(),
+                SiteLink::query()->ordered()->get(),
             );
         });
     }

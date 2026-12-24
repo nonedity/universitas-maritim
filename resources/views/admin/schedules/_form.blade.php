@@ -63,12 +63,7 @@
     <x-ui.form-select
         name="status"
         label="Status"
-        :options="[
-            \App\Enums\ShipScheduleStatus::Scheduled->value => 'Scheduled',
-            \App\Enums\ShipScheduleStatus::Sailing->value => 'Sailing',
-            \App\Enums\ShipScheduleStatus::Completed->value => 'Completed',
-            \App\Enums\ShipScheduleStatus::Cancelled->value => 'Cancelled',
-        ]"
+        :options="\App\Enums\ShipScheduleStatus::options()"
         :selected="$shipSchedule?->status?->value ?? \App\Enums\ShipScheduleStatus::Scheduled->value"
         required
     />

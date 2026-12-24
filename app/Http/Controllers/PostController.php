@@ -35,21 +35,14 @@ class PostController extends Controller
         $query = trim((string) ($request->validated('q') ?? ''));
 
         $baseQuery = Post::query()
-            ->where('type', $type)
-            ->whereNotNull('published_at');
+            ->ofType($type)
+            ->published();
 
         $total = (clone $baseQuery)->count();
 
         $posts = $baseQuery
-            ->when($query !== '', function ($builder) use ($query): void {
-                $builder->where(function ($builder) use ($query): void {
-                    $builder->whereLike('title', "%{$query}%")
-                        ->orWhereLike('excerpt', "%{$query}%")
-                        ->orWhereLike('body', "%{$query}%");
-                });
-            })
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
+            ->when($query !== '', fn ($builder) => $builder->search($query))
+            ->latestFirst()
             ->paginate(9)
             ->withQueryString();
 
@@ -70,9 +63,9 @@ class PostController extends Controller
     private function renderShow(string $slug, string $type): View
     {
         $post = Post::query()
-            ->where('type', $type)
+            ->ofType($type)
+            ->published()
             ->where('slug', $slug)
-            ->whereNotNull('published_at')
             ->firstOrFail();
 
         $meta = $this->meta($type);

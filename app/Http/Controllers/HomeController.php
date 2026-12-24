@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Enums\PostType;
-use App\Enums\ShipScheduleStatus;
 use App\Models\HeroSlide;
 use App\Models\MaritimeCourse;
 use App\Models\Page;
@@ -16,22 +15,6 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $latestNews = Post::query()
-            ->where('type', PostType::News->value)
-            ->whereNotNull('published_at')
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
-            ->take(3)
-            ->get();
-
-        $announcements = Post::query()
-            ->where('type', PostType::Announcement->value)
-            ->whereNotNull('published_at')
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
-            ->take(3)
-            ->get();
-
         return view('public.home', [
             'heroSlides' => HeroSlide::query()
                 ->where('is_active', true)
@@ -39,19 +22,26 @@ class HomeController extends Controller
                 ->orderBy('id')
                 ->get(),
             'welcome' => Page::query()->where('key', 'welcome')->firstOrFail(),
-            'latestNews' => $latestNews,
-            'announcements' => $announcements,
+            'latestNews' => Post::query()
+                ->ofType(PostType::News)
+                ->published()
+                ->latestFirst()
+                ->take(3)
+                ->get(),
+            'announcements' => Post::query()
+                ->ofType(PostType::Announcement)
+                ->published()
+                ->latestFirst()
+                ->take(3)
+                ->get(),
             'featuredCourses' => MaritimeCourse::query()
-                ->where('is_published', true)
+                ->published()
                 ->orderBy('id')
                 ->take(3)
                 ->get(),
             'upcomingSchedules' => ShipSchedule::query()
-                ->whereIn('status', [
-                    ShipScheduleStatus::Scheduled->value,
-                    ShipScheduleStatus::Sailing->value,
-                ])
-                ->where('departs_at', '>=', now())
+                ->active()
+                ->upcoming()
                 ->orderBy('departs_at')
                 ->orderBy('id')
                 ->take(3)

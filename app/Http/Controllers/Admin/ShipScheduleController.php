@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\ShipScheduleStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreShipScheduleRequest;
 use App\Http\Requests\Admin\UpdateShipScheduleRequest;
@@ -10,7 +11,6 @@ use App\Models\MaritimeCourse;
 use App\Models\ShipSchedule;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Carbon;
 
 class ShipScheduleController extends Controller
 {
@@ -22,11 +22,8 @@ class ShipScheduleController extends Controller
 
         $schedules = ShipSchedule::query()
             ->with('maritimeCourse')
-            ->when($month !== '', function ($builder) use ($month): void {
-                $start = Carbon::createFromFormat('Y-m', $month)->startOfMonth();
-                $builder->whereBetween('departs_at', [$start, $start->copy()->endOfMonth()]);
-            })
-            ->when($status !== '', fn ($builder) => $builder->where('status', $status))
+            ->when($month !== '', fn ($builder) => $builder->inMonth($month))
+            ->when($status !== '', fn ($builder) => $builder->withStatus($status))
             ->orderByDesc('departs_at')
             ->orderByDesc('id')
             ->paginate(10)
@@ -36,13 +33,7 @@ class ShipScheduleController extends Controller
             'schedules' => $schedules,
             'month' => $month,
             'status' => $status,
-            'statusOptions' => [
-                '' => 'All Statuses',
-                'scheduled' => 'Scheduled',
-                'sailing' => 'Sailing',
-                'completed' => 'Completed',
-                'cancelled' => 'Cancelled',
-            ],
+            'statusOptions' => ['' => 'All Statuses'] + ShipScheduleStatus::options(),
         ]);
     }
 

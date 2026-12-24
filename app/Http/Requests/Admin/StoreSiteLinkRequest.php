@@ -2,16 +2,8 @@
 
 namespace App\Http\Requests\Admin;
 
-use App\Enums\UserRole;
-use Illuminate\Foundation\Http\FormRequest;
-
-class StoreSiteLinkRequest extends FormRequest
+class StoreSiteLinkRequest extends AdminRequest
 {
-    public function authorize(): bool
-    {
-        return $this->user()?->role === UserRole::Admin;
-    }
-
     public function rules(): array
     {
         return [

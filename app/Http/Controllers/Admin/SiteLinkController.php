@@ -15,8 +15,7 @@ class SiteLinkController extends Controller
     {
         return view('admin.site-links.index', [
             'links' => SiteLink::query()
-                ->orderBy('sort_order')
-                ->orderBy('id')
+                ->ordered()
                 ->paginate(10),
         ]);
     }

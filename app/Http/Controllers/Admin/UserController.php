@@ -6,12 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreUserRequest;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\User;
+use App\Services\ImageStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
+    public function __construct(private readonly ImageStorage $images) {}
+
     public function index(): View
     {
         return view('admin.users.index', [
@@ -61,7 +64,13 @@ class UserController extends Controller
             return back()->with('error', 'You cannot delete your own account.');
         }
 
+        $imagePaths = $user->posts()->whereNotNull('image_path')->pluck('image_path');
+
         $user->delete();
+
+        foreach ($imagePaths as $imagePath) {
+            $this->images->delete($imagePath);
+        }
 
         return redirect()
             ->route('admin.users.index')

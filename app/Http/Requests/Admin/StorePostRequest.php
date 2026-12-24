@@ -3,14 +3,14 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\PostType;
-use Illuminate\Foundation\Http\FormRequest;
+use App\Enums\UserRole;
 use Illuminate\Validation\Rule;
 
-class StorePostRequest extends FormRequest
+class StorePostRequest extends AdminRequest
 {
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        return in_array($this->user()?->role, [UserRole::Admin, UserRole::Editor], true);
     }
 
     public function rules(): array
@@ -20,7 +20,7 @@ class StorePostRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['required', 'string'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            ...$this->imageRules(),
             'published_at' => ['nullable', 'date'],
         ];
     }
