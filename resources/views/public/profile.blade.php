@@ -1,12 +1,12 @@
 @extends('layouts.public')
 
-@section('title', 'University Profile — Sucky Maritime University')
+@section('title', 'University Profile — Krakoa Maritime University')
 
 @section('content')
     <div class="mx-auto flex max-w-7xl flex-col gap-section px-gutter-md py-section lg:px-page-margin">
         <x-ui.page-header
             eyebrow="University Profile"
-            title="About Sucky Maritime University"
+            title="About Krakoa Maritime University"
             description="A specialized maritime institution uniting academic scholarship, simulator-based training, and sea-time aboard our university training fleet."
         />
 

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $course->name.' — Sucky Maritime University')
+@section('title', $course->name.' — Krakoa Maritime University')
 
 @section('content')
     <div class="mx-auto flex max-w-7xl flex-col gap-section px-gutter-md py-section lg:px-page-margin">

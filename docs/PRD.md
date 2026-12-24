@@ -1,4 +1,4 @@
-# PRD Portal Institusi Universitas Maritim Sucky
+# PRD Portal Institusi Universitas Maritim Krakoa
 
 ## 1. Latar belakang dan tujuan
 

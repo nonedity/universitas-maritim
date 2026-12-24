@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Home — Sucky Maritime University')
+@section('title', 'Home — Krakoa Maritime University')
 
 @section('content')
     <x-public.hero-slider :slides="$heroSlides" />

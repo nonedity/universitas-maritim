@@ -1,13 +1,13 @@
 @extends('layouts.public')
 
-@section('title', 'Vessel Schedule — Sucky Maritime University')
+@section('title', 'Vessel Schedule — Krakoa Maritime University')
 
 @section('content')
     <div class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-md py-section lg:px-page-margin">
         <x-ui.page-header
             eyebrow="Fleet Operations"
             title="Training Vessel Schedule"
-            description="Upcoming voyages of the Sucky Maritime University training fleet. Filter by departure month and voyage status."
+            description="Upcoming voyages of the Krakoa Maritime University training fleet. Filter by departure month and voyage status."
         />
 
         <x-ui.filter-form :action="route('schedules.index')">

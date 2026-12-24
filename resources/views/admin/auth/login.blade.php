@@ -1,15 +1,15 @@
 @extends('layouts.auth')
 
-@section('title', 'Admin Login - Sucky Maritime University')
+@section('title', 'Admin Login - Krakoa Maritime University')
 
 @section('content')
     <main class="flex w-full max-w-md flex-col gap-gutter-lg">
         <div class="flex flex-col items-center gap-gutter-sm text-center">
-            <a href="{{ route('home') }}" class="flex h-12 w-12 items-center justify-center rounded-md bg-gradient-to-br from-primary to-on-primary-container text-on-primary shadow-sm" aria-label="Sucky Maritime University home">
+            <a href="{{ route('home') }}" class="flex h-12 w-12 items-center justify-center rounded-md bg-gradient-to-br from-primary to-on-primary-container text-on-primary shadow-sm" aria-label="Krakoa Maritime University home">
                 <span class="material-symbols-outlined text-headline-md" aria-hidden="true">anchor</span>
             </a>
             <h1 class="font-headline text-headline-lg-mobile text-on-surface lg:text-headline-lg">Admin Portal Sign In</h1>
-            <p class="font-body text-body-sm text-on-surface-variant">Sucky Maritime University — Staff &amp; Operations</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Krakoa Maritime University — Staff &amp; Operations</p>
         </div>
 
         <div class="flex flex-col gap-gutter-lg rounded-md border border-outline-variant/80 bg-gradient-to-br from-surface-container/85 via-surface-container/80 to-primary-container/15 p-gutter-lg shadow-md backdrop-blur-md lg:p-gutter-xl">

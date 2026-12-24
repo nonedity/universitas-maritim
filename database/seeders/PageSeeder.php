@@ -12,7 +12,7 @@ class PageSeeder extends Seeder
         Page::query()->create([
             'key' => 'welcome',
             'title' => 'Preparing Resilient Seafarers for Tomorrow\'s Oceans',
-            'body' => "At Sucky Maritime University, we unite rigorous academic scholarship with real-world command experience. Every cadet graduates ready to lead safely, sustainably, and ethically across international waters.\n\nProf. Capt. Hendra Wijaya, M.Mar. — Rector, Sucky Maritime University",
+            'body' => "At Krakoa Maritime University, we unite rigorous academic scholarship with real-world command experience. Every cadet graduates ready to lead safely, sustainably, and ethically across international waters.\n\nProf. Capt. Hendra Wijaya, M.Mar. — Rector, Krakoa Maritime University",
             'image_path' => 'images/samples/rector.svg',
         ]);
 

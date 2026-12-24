@@ -13,7 +13,7 @@ class TestimonialSeeder extends Seeder
             [
                 'name' => 'Capt. Dimas Prakoso',
                 'role' => 'Nautical Science \'19 • LNG Carrier Master',
-                'quote' => 'Our six-month sea project aboard KM Sucky Nusantara gave me the bridge confidence I needed to pass my Second Mate exam on the first attempt.',
+                'quote' => 'Our six-month sea project aboard KM Phoenix gave me the bridge confidence I needed to pass my Second Mate exam on the first attempt.',
                 'photo_path' => 'images/samples/avatar-dimas.svg',
                 'is_active' => true,
             ],

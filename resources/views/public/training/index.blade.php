@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Maritime Training — Sucky Maritime University')
+@section('title', 'Maritime Training — Krakoa Maritime University')
 
 @section('content')
     <div class="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-gutter-md py-section lg:px-page-margin">

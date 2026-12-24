@@ -10,7 +10,7 @@
     label="Vessel Name"
     :value="$shipSchedule->ship_name ?? ''"
     required
-    placeholder="e.g., KM Sucky Nusantara"
+    placeholder="e.g., KM Phoenix"
 />
 
 <div class="grid grid-cols-1 gap-gutter-md sm:grid-cols-2">

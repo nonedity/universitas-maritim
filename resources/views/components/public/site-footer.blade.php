@@ -16,7 +16,7 @@
                 <span class="flex h-8 w-8 items-center justify-center rounded bg-primary text-on-primary">
                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">anchor</span>
                 </span>
-                <span class="font-title text-title-lg text-on-primary">Sucky Maritime University</span>
+                <span class="font-title text-title-lg text-on-primary">Krakoa Maritime University</span>
             </div>
             <p class="font-body text-body-sm text-surface-container-high">
                 Jl. Pelabuhan Nusantara No. 18, North Jakarta 14310, Indonesia
@@ -24,7 +24,7 @@
             <p class="font-mono text-mono-sm tabular-nums text-surface-container-high">
                 <a href="tel:+622143908810" class="hover:text-on-primary">+62 21 4390 8810</a>
                 <span aria-hidden="true">•</span>
-                <a href="mailto:info@suckymaritime.ac.id" class="hover:text-on-primary">info@suckymaritime.ac.id</a>
+                <a href="mailto:info@krakoa.example" class="hover:text-on-primary">info@krakoa.example</a>
             </p>
         </div>
 
@@ -57,6 +57,6 @@
     </div>
 
     <div class="border-t border-on-surface-variant py-gutter-md text-center font-body text-body-sm text-surface-container-high">
-        © {{ date('Y') }} Sucky Maritime University. All rights reserved.
+        © {{ date('Y') }} Krakoa Maritime University. All rights reserved.
     </div>
 </footer>

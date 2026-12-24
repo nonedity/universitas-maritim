@@ -15,7 +15,7 @@
                 <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
             </span>
             <span class="flex flex-col">
-                <span class="font-title text-title-md leading-tight text-on-surface">Sucky Maritime</span>
+                <span class="font-title text-title-md leading-tight text-on-surface">Krakoa Maritime</span>
                 <span class="font-label text-label-sm text-on-surface-variant">University Portal</span>
             </span>
         </a>

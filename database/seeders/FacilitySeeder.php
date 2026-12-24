@@ -22,7 +22,7 @@ class FacilitySeeder extends Seeder
             ],
             [
                 'name' => 'University Training Fleet',
-                'description' => 'Three dedicated training vessels led by KM Sucky Nusantara, a 3,200-GT ship with berths for 120 cadets and a dedicated training pier.',
+                'description' => 'Three dedicated training vessels led by KM Phoenix, a 3,200-GT ship with berths for 120 cadets and a dedicated training pier.',
                 'image_path' => 'images/samples/hero-vessel.svg',
             ],
         ];

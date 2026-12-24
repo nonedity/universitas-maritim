@@ -16,7 +16,7 @@ class ShipScheduleSeeder extends Seeder
         $schedules = [
             [
                 'course_slug' => 'basic-safety-training-bst',
-                'ship_name' => 'KM Sucky Nusantara',
+                'ship_name' => 'KM Phoenix',
                 'departure_port' => 'Jakarta',
                 'route' => 'Jakarta — Surabaya',
                 'departs_at' => '2027-01-14 08:00:00',
@@ -26,7 +26,7 @@ class ShipScheduleSeeder extends Seeder
             ],
             [
                 'course_slug' => 'ecdis-radar-arpa-operations',
-                'ship_name' => 'KM Samudra Pratama',
+                'ship_name' => 'KM Storm',
                 'departure_port' => 'Surabaya',
                 'route' => 'Surabaya — Makassar',
                 'departs_at' => '2027-01-22 07:00:00',
@@ -36,7 +36,7 @@ class ShipScheduleSeeder extends Seeder
             ],
             [
                 'course_slug' => 'engine-room-resource-management',
-                'ship_name' => 'KM Bahari Mandiri',
+                'ship_name' => 'KM Cyclops',
                 'departure_port' => 'Jakarta',
                 'route' => 'Jakarta — Batam',
                 'departs_at' => '2027-02-05 08:00:00',
@@ -46,7 +46,7 @@ class ShipScheduleSeeder extends Seeder
             ],
             [
                 'course_slug' => null,
-                'ship_name' => 'KM Bahari Mandiri',
+                'ship_name' => 'KM Cyclops',
                 'departure_port' => 'Jakarta',
                 'route' => 'Jakarta — Semarang',
                 'departs_at' => '2027-01-03 08:00:00',

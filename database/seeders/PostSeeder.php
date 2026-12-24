@@ -17,10 +17,10 @@ class PostSeeder extends Seeder
         $posts = [
             [
                 'type' => PostType::News,
-                'title' => 'KM Sucky Nusantara Completes Annual Sea Trial',
-                'slug' => 'km-sucky-nusantara-completes-annual-sea-trial',
+                'title' => 'KM Phoenix Completes Annual Sea Trial',
+                'slug' => 'km-phoenix-completes-annual-sea-trial',
                 'excerpt' => 'Flagship training vessel passed dynamic positioning and radar calibration ahead of the 2027 cadet voyage.',
-                'body' => "Sucky Maritime University's flagship training vessel, KM Sucky Nusantara, has completed its annual five-day sea trial in the Java Sea.\n\nThe vessel underwent full propulsion endurance tests, ECDIS and ARPA radar recalibration, and emergency steering drills ahead of the January 2027 cadet embarkation schedule.",
+                'body' => "Krakoa Maritime University's flagship training vessel, KM Phoenix, has completed its annual five-day sea trial in the Java Sea.\n\nThe vessel underwent full propulsion endurance tests, ECDIS and ARPA radar recalibration, and emergency steering drills ahead of the January 2027 cadet embarkation schedule.",
                 'image_path' => 'images/samples/hero-vessel.svg',
                 'published_at' => '2026-12-18 09:00:00',
             ],
@@ -53,8 +53,8 @@ class PostSeeder extends Seeder
             ],
             [
                 'type' => PostType::Announcement,
-                'title' => 'KM Sucky Nusantara Boarding Briefing — Batch 42',
-                'slug' => 'km-sucky-nusantara-boarding-briefing-batch-42',
+                'title' => 'KM Phoenix Boarding Briefing — Batch 42',
+                'slug' => 'km-phoenix-boarding-briefing-batch-42',
                 'excerpt' => 'Mandatory briefing for cadets joining the January training voyage.',
                 'body' => 'All cadets assigned to Batch 42 must attend the boarding briefing at the Main Auditorium on January 8, 2027, at 09:00 local time.',
                 'image_path' => 'images/samples/hero-vessel.svg',

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Create Study Program - Sucky Maritime University')
+@section('title', 'Create Study Program - Krakoa Maritime University')
 @section('heading', 'Create Study Program')
 
 @section('content')

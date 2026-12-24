@@ -12,22 +12,22 @@ class SiteLinkSeeder extends Seeder
         $links = [
             [
                 'label' => 'SIAKAD Academic Portal',
-                'url' => 'https://siakad.suckymaritime.ac.id',
+                'url' => 'https://siakad.krakoa.example',
                 'sort_order' => 1,
             ],
             [
                 'label' => 'Maritime E-Learning (LMS)',
-                'url' => 'https://lms.suckymaritime.ac.id',
+                'url' => 'https://lms.krakoa.example',
                 'sort_order' => 2,
             ],
             [
                 'label' => 'Digital Maritime Library',
-                'url' => 'https://library.suckymaritime.ac.id',
+                'url' => 'https://library.krakoa.example',
                 'sort_order' => 3,
             ],
             [
                 'label' => 'STCW Certificate Verification',
-                'url' => 'https://stcw.suckymaritime.ac.id',
+                'url' => 'https://stcw.krakoa.example',
                 'sort_order' => 4,
             ],
         ];

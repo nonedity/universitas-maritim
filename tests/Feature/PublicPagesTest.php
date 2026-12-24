@@ -38,9 +38,9 @@ class PublicPagesTest extends TestCase
 
     public function test_post_detail_pages_render_and_unknown_slugs_return_not_found(): void
     {
-        $this->get('/news/km-sucky-nusantara-completes-annual-sea-trial')
+        $this->get('/news/km-phoenix-completes-annual-sea-trial')
             ->assertOk()
-            ->assertSee('KM Sucky Nusantara Completes Annual Sea Trial');
+            ->assertSee('KM Phoenix Completes Annual Sea Trial');
 
         $this->get('/announcements/spring-2027-cadet-admission-registration-opens')
             ->assertOk()
@@ -66,7 +66,7 @@ class PublicPagesTest extends TestCase
         $this->get('/trainings/basic-safety-training-bst')
             ->assertOk()
             ->assertSee('Basic Safety Training (BST)')
-            ->assertSee('KM Sucky Nusantara');
+            ->assertSee('KM Phoenix');
     }
 
     public function test_post_search_filters_by_keyword(): void
@@ -74,11 +74,11 @@ class PublicPagesTest extends TestCase
         $this->get('/news?q=symposium')
             ->assertOk()
             ->assertSee('Green Shipping Symposium Draws 18 Maritime Academies')
-            ->assertDontSee('KM Sucky Nusantara Completes Annual Sea Trial');
+            ->assertDontSee('KM Phoenix Completes Annual Sea Trial');
 
         $this->get('/announcements?q=boarding')
             ->assertOk()
-            ->assertSee('KM Sucky Nusantara Boarding Briefing')
+            ->assertSee('KM Phoenix Boarding Briefing')
             ->assertDontSee('Spring 2027 Cadet Admission Registration Opens');
     }
 

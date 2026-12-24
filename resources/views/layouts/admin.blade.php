@@ -33,7 +33,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'Admin Portal - Sucky Maritime University')</title>
+    <title>@yield('title', 'Admin Portal - Krakoa Maritime University')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,7 +50,7 @@
                     <span class="material-symbols-outlined text-title-lg" aria-hidden="true">anchor</span>
                 </span>
                 <span class="flex flex-col">
-                    <span class="font-title text-title-md leading-tight text-on-surface">Sucky Maritime</span>
+                    <span class="font-title text-title-md leading-tight text-on-surface">Krakoa Maritime</span>
                     <span class="font-label text-label-sm text-secondary">Admin Console</span>
                 </span>
             </a>

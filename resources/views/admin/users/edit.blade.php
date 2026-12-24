@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Edit User - Sucky Maritime University')
+@section('title', 'Edit User - Krakoa Maritime University')
 @section('heading', 'Edit User')
 
 @section('content')

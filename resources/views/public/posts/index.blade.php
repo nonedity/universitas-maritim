@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $title.' — Sucky Maritime University')
+@section('title', $title.' — Krakoa Maritime University')
 
 @section('content')
     @php

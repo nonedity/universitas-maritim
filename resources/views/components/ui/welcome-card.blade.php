@@ -3,7 +3,7 @@
 <x-ui.card {{ $attributes->merge(['class' => 'flex flex-col items-start gap-gutter-lg p-gutter-lg sm:flex-row lg:col-span-7 lg:p-gutter-xl']) }}>
     <img
         src="{{ $welcome->image_url }}"
-        alt="Portrait of the Rector of Sucky Maritime University"
+        alt="Portrait of the Rector of Krakoa Maritime University"
         class="h-28 w-28 shrink-0 rounded-md border border-outline-variant object-cover sm:h-36 sm:w-36"
     >
     <div class="flex flex-col gap-gutter-sm">

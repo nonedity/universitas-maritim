@@ -113,7 +113,7 @@ class AdminMaritimeModuleTest extends TestCase
         $this->actingAs($admin)
             ->post(route('admin.ship-schedules.store'), [
                 'maritime_course_id' => $course->id,
-                'ship_name' => 'KM Sucky Nusantara',
+                'ship_name' => 'KM Phoenix',
                 'departure_port' => 'Jakarta',
                 'route' => 'Jakarta - Surabaya',
                 'departs_at' => '2027-03-01 08:00:00',
@@ -123,7 +123,7 @@ class AdminMaritimeModuleTest extends TestCase
             ])
             ->assertRedirect(route('admin.ship-schedules.index'));
 
-        $schedule = ShipSchedule::query()->where('ship_name', 'KM Sucky Nusantara')->firstOrFail();
+        $schedule = ShipSchedule::query()->where('ship_name', 'KM Phoenix')->firstOrFail();
 
         $this->assertSame($course->id, $schedule->maritime_course_id);
         $this->assertSame(120, $schedule->quota);
@@ -132,7 +132,7 @@ class AdminMaritimeModuleTest extends TestCase
         $this->actingAs($admin)
             ->get(route('admin.ship-schedules.index'))
             ->assertOk()
-            ->assertSee('KM Sucky Nusantara');
+            ->assertSee('KM Phoenix');
 
         $this->actingAs($admin)
             ->get(route('admin.ship-schedules.edit', $schedule))
@@ -141,7 +141,7 @@ class AdminMaritimeModuleTest extends TestCase
         $this->actingAs($admin)
             ->put(route('admin.ship-schedules.update', $schedule), [
                 'maritime_course_id' => null,
-                'ship_name' => 'KM Samudra Pratama',
+                'ship_name' => 'KM Storm',
                 'departure_port' => 'Surabaya',
                 'route' => 'Surabaya - Makassar',
                 'departs_at' => '2027-03-02 08:00:00',
@@ -153,7 +153,7 @@ class AdminMaritimeModuleTest extends TestCase
 
         $schedule->refresh();
 
-        $this->assertSame('KM Samudra Pratama', $schedule->ship_name);
+        $this->assertSame('KM Storm', $schedule->ship_name);
         $this->assertNull($schedule->maritime_course_id);
         $this->assertSame(90, $schedule->quota);
         $this->assertSame(ShipScheduleStatus::Sailing, $schedule->status);
@@ -172,7 +172,7 @@ class AdminMaritimeModuleTest extends TestCase
         $this->actingAs($admin)
             ->post(route('admin.ship-schedules.store'), [
                 'maritime_course_id' => null,
-                'ship_name' => 'KM Bahari Mandiri',
+                'ship_name' => 'KM Cyclops',
                 'departure_port' => 'Jakarta',
                 'route' => 'Jakarta - Batam',
                 'departs_at' => '2027-03-10 08:00:00',
@@ -202,7 +202,7 @@ class AdminMaritimeModuleTest extends TestCase
         $this->actingAs($admin)
             ->post(route('admin.ship-schedules.store'), [
                 'maritime_course_id' => null,
-                'ship_name' => 'KM Bahari Mandiri',
+                'ship_name' => 'KM Cyclops',
                 'departure_port' => 'Jakarta',
                 'route' => 'Jakarta - Batam',
                 'departs_at' => '2027-03-10 08:00:00',

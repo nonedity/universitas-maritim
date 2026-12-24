@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Hero Slides - Sucky Maritime University')
+@section('title', 'Hero Slides - Krakoa Maritime University')
 @section('heading', 'Hero Slides')
 
 @section('content')
