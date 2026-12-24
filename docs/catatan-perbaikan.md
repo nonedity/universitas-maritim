@@ -1,5 +1,11 @@
 # Catatan Perbaikan
 
+## 24 Desember 2026 - Konfigurasi deploy: artefak lokal ikut masuk image
+
+- **Masalah:** `.dockerignore` belum mengecualikan `database/database.sqlite`, log lokal, cache view/bootstrap, dan hasil test, sehingga `COPY . .` di `Dockerfile.vercel` menyalin data lokal ke image.
+- **Perbaikan:** Menambahkan pola pengecualian untuk artefak tersebut di `.dockerignore`. `Dockerfile.vercel`, `Caddyfile`, dan `vercel.json` sudah sesuai (port 80/`PORT`, multi-stage build, rewrite ke service container).
+- **Alasan:** Image produksi tetap bersih dan tidak membawa data atau cache pengembangan lokal.
+
 ## 24 Desember 2026 - Seeder gagal di PostgreSQL karena email akun kosong
 
 - **Masalah:** `php artisan db:seed` gagal dengan `null value in column "email" of relation "users"` saat `ADMIN_EMAIL`/`EDITOR_EMAIL` atau kata sandi tidak diisi di environment deployment.
