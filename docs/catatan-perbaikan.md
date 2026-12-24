@@ -1,5 +1,11 @@
 # Catatan Perbaikan
 
+## 24 Desember 2026 - Seeder gagal di PostgreSQL karena email akun kosong
+
+- **Masalah:** `php artisan db:seed` gagal dengan `null value in column "email" of relation "users"` saat `ADMIN_EMAIL`/`EDITOR_EMAIL` atau kata sandi tidak diisi di environment deployment.
+- **Perbaikan:** `DatabaseSeeder::seedAccount` memeriksa email dan password dari `config/portal.php` dan melempar `RuntimeException` berisi nama variabel yang belum diisi (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, dst.) sebelum menyentuh database. Ditambahkan `DatabaseSeederTest`.
+- **Alasan:** Kegagalan konfigurasi diberi pesan yang jelas tanpa menanam password bawaan di kode. Nama variabel di `config/portal.php`, `.env.example`, dan `DatabaseSeeder` sudah sesuai (`ADMIN_*`/`EDITOR_*`).
+
 ## 24 Desember 2026 - Test publik gagal tanpa variabel akun seeder di `.env`
 
 - **Masalah:** `php artisan test` gagal pada test yang menjalankan `DatabaseSeeder` karena `ADMIN_EMAIL`/`EDITOR_EMAIL` dan kata sandi akun tidak tersedia di `.env` lokal, sehingga insert user melanggar `NOT NULL`.

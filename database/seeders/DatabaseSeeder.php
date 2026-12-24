@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -28,11 +29,30 @@ class DatabaseSeeder extends Seeder
 
     private function seedAccount(string $key, UserRole $role): void
     {
+        $email = config("portal.{$key}.email");
+        $password = config("portal.{$key}.password");
+        $prefix = strtoupper($key);
+        $missing = [];
+
+        if (blank($email)) {
+            $missing[] = "{$prefix}_EMAIL";
+        }
+
+        if (blank($password)) {
+            $missing[] = "{$prefix}_PASSWORD";
+        }
+
+        if ($missing !== []) {
+            throw new RuntimeException(
+                "Cannot seed {$key} account: missing environment variable(s) ".implode(', ', $missing).'.',
+            );
+        }
+
         User::updateOrCreate(
-            ['email' => config("portal.{$key}.email")],
+            ['email' => $email],
             [
                 'name' => config("portal.{$key}.name"),
-                'password' => config("portal.{$key}.password"),
+                'password' => $password,
                 'role' => $role,
             ],
         );
