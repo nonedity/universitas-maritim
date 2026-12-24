@@ -6,7 +6,13 @@
     ];
 
     if ($user->role === \App\Enums\UserRole::Admin) {
-        $navItems[] = ['label' => 'Maritime Training', 'route' => 'admin.maritime-courses.index', 'active' => 'admin.maritime-courses.*', 'icon' => 'school'];
+        $navItems[] = ['label' => 'Hero Slides', 'route' => 'admin.hero-slides.index', 'active' => 'admin.hero-slides.*', 'icon' => 'view_carousel'];
+        $navItems[] = ['label' => 'Study Programs', 'route' => 'admin.study-programs.index', 'active' => 'admin.study-programs.*', 'icon' => 'school'];
+        $navItems[] = ['label' => 'Facilities', 'route' => 'admin.facilities.index', 'active' => 'admin.facilities.*', 'icon' => 'apartment'];
+        $navItems[] = ['label' => 'Testimonials', 'route' => 'admin.testimonials.index', 'active' => 'admin.testimonials.*', 'icon' => 'format_quote'];
+        $navItems[] = ['label' => 'Site Links', 'route' => 'admin.site-links.index', 'active' => 'admin.site-links.*', 'icon' => 'link'];
+        $navItems[] = ['label' => 'Site Pages', 'route' => 'admin.pages.index', 'active' => 'admin.pages.*', 'icon' => 'article'];
+        $navItems[] = ['label' => 'Maritime Training', 'route' => 'admin.maritime-courses.index', 'active' => 'admin.maritime-courses.*', 'icon' => 'sailing'];
         $navItems[] = ['label' => 'Vessel Schedule', 'route' => 'admin.ship-schedules.index', 'active' => 'admin.ship-schedules.*', 'icon' => 'directions_boat'];
         $navItems[] = ['label' => 'Manage Users', 'route' => 'admin.users.index', 'active' => 'admin.users.*', 'icon' => 'group'];
     }
@@ -37,7 +43,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="flex min-h-screen bg-surface font-body text-on-surface">
-    <aside class="hidden min-h-screen w-64 shrink-0 flex-col justify-between border-r border-outline-variant bg-surface-container lg:flex">
+    <aside class="hidden min-h-screen w-64 shrink-0 flex-col justify-between border-r border-outline-variant bg-surface-container lg:sticky lg:top-0 lg:flex lg:h-screen lg:overflow-y-auto">
         <div class="flex flex-col gap-gutter-xl p-gutter-lg">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-gutter-sm">
                 <span class="flex h-9 w-9 items-center justify-center rounded bg-primary text-on-primary">

@@ -20,7 +20,7 @@
                     </header>
 
                     <img
-                        src="{{ asset($course['image_path']) }}"
+                        src="{{ \App\Support\ImageUrl::make($course['image_path']) }}"
                         alt="{{ $course['name'] }}"
                         class="h-64 w-full rounded-md border border-outline-variant object-cover sm:h-80"
                     >

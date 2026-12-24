@@ -7,7 +7,7 @@
 
 <x-ui.card :href="$url" :tone="$tone" class="flex h-full flex-col">
     <img
-        src="{{ asset($course['image_path']) }}"
+        src="{{ \App\Support\ImageUrl::make($course['image_path']) }}"
         alt="{{ $course['name'] }}"
         class="h-44 w-full object-cover"
         loading="lazy"

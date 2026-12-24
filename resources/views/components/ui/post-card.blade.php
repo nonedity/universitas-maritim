@@ -9,7 +9,7 @@
 
 <x-ui.card :href="$url" class="flex h-full flex-col">
     <img
-        src="{{ asset($post['image_path']) }}"
+        src="{{ \App\Support\ImageUrl::make($post['image_path']) }}"
         alt="{{ $post['title'] }}"
         class="h-44 w-full object-cover"
         loading="lazy"

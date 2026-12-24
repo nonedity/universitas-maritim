@@ -15,7 +15,7 @@
 
             <x-ui.card tone="secondary" class="flex flex-col gap-gutter-md p-gutter-lg lg:col-span-5">
                 <img
-                    src="{{ asset($visionMission['image_path']) }}"
+                    src="{{ \App\Support\ImageUrl::make($visionMission['image_path']) }}"
                     alt="Port overlooking the maritime campus"
                     class="h-44 w-full rounded-md border border-outline-variant object-cover"
                     loading="lazy"

@@ -14,7 +14,7 @@
             @foreach ($facilities as $facility)
                 <x-ui.card :tone="$loop->even ? 'secondary' : 'primary'" class="flex h-full flex-col">
                     <img
-                        src="{{ asset($facility['image_path']) }}"
+                        src="{{ \App\Support\ImageUrl::make($facility['image_path']) }}"
                         alt="{{ $facility['name'] }}"
                         class="h-48 w-full object-cover"
                         loading="lazy"

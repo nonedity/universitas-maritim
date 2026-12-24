@@ -11,3 +11,9 @@
 - **Masalah:** `routes/web.php` mengimpor `App\Http\Controllers\PostController` (publik) dan `App\Http\Controllers\Admin\PostController` dengan nama pendek yang sama sehingga terjadi fatal error.
 - **Perbaikan:** Controller admin diberi alias impor `AdminPostController` pada `routes/web.php`.
 - **Alasan:** Menghindari bentrok namespace sekaligus tetap membedakan controller publik dan admin.
+
+## 24 Desember 2026 — URL gambar unggahan memakai `asset()`
+
+- **Masalah:** View memakai `asset($image_path)` sehingga gambar yang diunggah ke disk (path di luar `images/`) tidak tampil dengan URL yang benar.
+- **Perbaikan:** Dibuat trait `HasImageUrl` dengan accessor `image_url` yang memakai `asset()` untuk path `images/...` dan `Storage::url()` untuk path lainnya, lalu dipakai di view.
+- **Alasan:** Logika URL gambar terpusat dan konsisten antara aset bawaan dan unggahan lokal/Supabase Storage.

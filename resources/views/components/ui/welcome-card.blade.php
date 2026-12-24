@@ -2,7 +2,7 @@
 
 <x-ui.card {{ $attributes->merge(['class' => 'flex flex-col items-start gap-gutter-lg p-gutter-lg sm:flex-row lg:col-span-7 lg:p-gutter-xl']) }}>
     <img
-        src="{{ asset($welcome['image_path']) }}"
+        src="{{ \App\Support\ImageUrl::make($welcome['image_path']) }}"
         alt="Portrait of the Rector of Sucky Maritime University"
         class="h-28 w-28 shrink-0 rounded-md border border-outline-variant object-cover sm:h-36 sm:w-36"
     >

@@ -106,7 +106,7 @@
                     </blockquote>
                     <footer class="flex items-center gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
                         <img
-                            src="{{ asset($testimonial['photo_path']) }}"
+                            src="{{ \App\Support\ImageUrl::make($testimonial['photo_path']) }}"
                             alt="Portrait of {{ $testimonial['name'] }}"
                             class="h-10 w-10 shrink-0 rounded-full border border-outline-variant object-cover"
                             loading="lazy"

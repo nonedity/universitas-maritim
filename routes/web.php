@@ -1,9 +1,15 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
+use App\Http\Controllers\Admin\HeroSlideController as AdminHeroSlideController;
 use App\Http\Controllers\Admin\MaritimeCourseController as AdminMaritimeCourseController;
+use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PostController as AdminPostController;
 use App\Http\Controllers\Admin\ShipScheduleController as AdminShipScheduleController;
+use App\Http\Controllers\Admin\SiteLinkController as AdminSiteLinkController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
+use App\Http\Controllers\Admin\TestimonialController as AdminTestimonialController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\FacilityController;
@@ -49,6 +55,20 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     });
 
     Route::middleware('role:admin')->group(function () {
+        Route::resource('hero-slides', AdminHeroSlideController::class)
+            ->parameters(['hero-slides' => 'heroSlide'])
+            ->except(['show']);
+        Route::resource('study-programs', AdminStudyProgramController::class)
+            ->parameters(['study-programs' => 'studyProgram'])
+            ->except(['show']);
+        Route::resource('facilities', AdminFacilityController::class)->except(['show']);
+        Route::resource('testimonials', AdminTestimonialController::class)->except(['show']);
+        Route::resource('site-links', AdminSiteLinkController::class)
+            ->parameters(['site-links' => 'siteLink'])
+            ->except(['show']);
+        Route::get('pages', [AdminPageController::class, 'index'])->name('pages.index');
+        Route::get('pages/{page}/edit', [AdminPageController::class, 'edit'])->name('pages.edit');
+        Route::put('pages/{page}', [AdminPageController::class, 'update'])->name('pages.update');
         Route::resource('maritime-courses', AdminMaritimeCourseController::class)
             ->parameters(['maritime-courses' => 'maritimeCourse'])
             ->except(['show']);

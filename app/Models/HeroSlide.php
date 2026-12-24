@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImageUrl;
 use Database\Factories\HeroSlideFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -9,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 class HeroSlide extends Model
 {
     /** @use HasFactory<HeroSlideFactory> */
-    use HasFactory;
+    use HasFactory, HasImageUrl;
 
     protected $fillable = [
         'title',

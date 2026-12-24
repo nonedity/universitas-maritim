@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasImageUrl;
 use App\Models\Concerns\HasUniqueSlug;
 use Database\Factories\MaritimeCourseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class MaritimeCourse extends Model
 {
     /** @use HasFactory<MaritimeCourseFactory> */
-    use HasFactory, HasUniqueSlug;
+    use HasFactory, HasImageUrl, HasUniqueSlug;
 
     protected $fillable = [
         'name',

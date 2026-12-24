@@ -54,12 +54,16 @@
     placeholder="Admission requirements or participant prerequisites"
 />
 
-<div class="flex flex-col gap-gutter-xs">
-    <x-ui.form-file
-        name="image"
-        :label="$isEdit ? 'Replace Image (leave blank to keep current)' : 'Course Image'"
-    />
-    <p class="font-body text-body-sm text-on-surface-variant">JPG, PNG, or WebP. Maximum 2 MB.</p>
+<div class="flex flex-col gap-gutter-md">
+    <div class="flex flex-col gap-gutter-xs">
+        <x-ui.form-file
+            name="image"
+            :label="$isEdit ? 'Replace Image (leave blank to keep current)' : 'Course Image'"
+        />
+        <p class="font-body text-body-sm text-on-surface-variant">JPG, PNG, or WebP. Maximum 2 MB.</p>
+    </div>
+
+    <x-ui.image-preview :url="$course?->image_url" :alt="$course?->name ?? 'Course image'" />
 </div>
 
 <div class="flex flex-col gap-gutter-xs">

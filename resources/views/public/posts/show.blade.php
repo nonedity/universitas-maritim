@@ -25,7 +25,7 @@
         </header>
 
         <img
-            src="{{ asset($post['image_path']) }}"
+            src="{{ \App\Support\ImageUrl::make($post['image_path']) }}"
             alt="{{ $post['title'] }}"
             class="h-64 w-full rounded-md border border-outline-variant object-cover sm:h-96"
         >

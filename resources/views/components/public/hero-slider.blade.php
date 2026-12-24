@@ -64,7 +64,7 @@
                     class="relative flex min-h-96 w-full items-center lg:min-h-[520px]"
                 >
                     <img
-                        src="{{ asset($slide['image_path']) }}"
+                        src="{{ \App\Support\ImageUrl::make($slide['image_path']) }}"
                         alt="{{ $slide['title'] }}"
                         class="absolute inset-0 h-full w-full object-cover"
                         @if ($index > 0) loading="lazy" @endif
