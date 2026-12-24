@@ -1,4 +1,4 @@
-# PRD Portal Institusi Universitas Maritim [Nama]
+# PRD Portal Institusi Universitas Maritim Sucky
 
 ## 1. Latar belakang dan tujuan
 
@@ -63,7 +63,7 @@ Relasi: satu `user` memiliki banyak `posts`; satu `maritime_course` memiliki ban
 
 ## 8. Kebutuhan non-fungsional
 
-Responsif, validasi di server, CSRF, hash password, paginasi, slug unik, unggahan gambar JPG/PNG/WebP maksimal 2 MB.
+Responsif, seluruh teks antarmuka dalam Bahasa Inggris, validasi di server, CSRF, hash password, paginasi, slug unik, unggahan gambar JPG/PNG/WebP maksimal 2 MB.
 
 ## 9. Teknologi
 

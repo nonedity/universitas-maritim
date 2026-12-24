@@ -14,7 +14,7 @@ Stack: Laravel 13, Blade, Tailwind CSS, Alpine.js, MySQL (lokal), PostgreSQL Sup
 
 ## Clean code
 
-- Ikuti konvensi Laravel dan PSR-12. Nama kode dalam bahasa Inggris, teks tampilan dalam Bahasa Indonesia.
+- Ikuti konvensi Laravel dan PSR-12. Nama kode dan teks tampilan dalam Bahasa Inggris.
 - Gunakan `php artisan make:*`, resource controller, dan route model binding.
 - Controller tipis. Validasi di Form Request. Query yang dipakai ulang menjadi scope di model.
 - Jangan membuat repository, service, atau interface jika hanya dipakai satu tempat. Buat service hanya untuk logika yang dipakai ulang (mis. unggah gambar).
