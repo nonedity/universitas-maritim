@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', $course['name'].' — Sucky Maritime University')
+@section('title', $course->name.' — Sucky Maritime University')
 
 @section('content')
     <div class="mx-auto flex max-w-7xl flex-col gap-section px-gutter-md py-section lg:px-page-margin">
@@ -11,23 +11,23 @@
                 <div class="flex flex-col gap-gutter-lg lg:col-span-7">
                     <header class="flex flex-col gap-gutter-sm">
                         <div>
-                            <x-ui.badge tone="secondary">{{ $course['category'] }}</x-ui.badge>
+                            <x-ui.badge tone="secondary">{{ $course->category }}</x-ui.badge>
                         </div>
                         <h1 class="text-balance font-headline text-headline-lg-mobile text-on-surface lg:text-headline-lg">
-                            {{ $course['name'] }}
+                            {{ $course->name }}
                         </h1>
-                        <p class="text-pretty font-body text-body-lg text-on-surface-variant">{{ $course['description'] }}</p>
+                        <p class="text-pretty font-body text-body-lg text-on-surface-variant">{{ $course->description }}</p>
                     </header>
 
                     <img
-                        src="{{ \App\Support\ImageUrl::make($course['image_path']) }}"
-                        alt="{{ $course['name'] }}"
+                        src="{{ $course->image_url }}"
+                        alt="{{ $course->name }}"
                         class="h-64 w-full rounded-md border border-outline-variant object-cover sm:h-80"
                     >
 
                     <x-ui.card class="flex flex-col gap-gutter-sm p-gutter-lg">
                         <h2 class="font-headline text-headline-sm text-on-surface">Entry Requirements</h2>
-                        <p class="font-body text-body-md text-on-surface-variant">{{ $course['requirements'] }}</p>
+                        <p class="font-body text-body-md text-on-surface-variant">{{ $course->requirements }}</p>
                     </x-ui.card>
                 </div>
 
@@ -37,15 +37,15 @@
                     <dl class="flex flex-col divide-y divide-outline-variant">
                         <div class="flex items-center justify-between gap-gutter-sm py-gutter-sm first:pt-0">
                             <dt class="font-label text-label-sm uppercase text-on-surface-variant">Category</dt>
-                            <dd class="font-body text-body-md text-on-surface">{{ $course['category'] }}</dd>
+                            <dd class="font-body text-body-md text-on-surface">{{ $course->category }}</dd>
                         </div>
                         <div class="flex items-center justify-between gap-gutter-sm py-gutter-sm">
                             <dt class="font-label text-label-sm uppercase text-on-surface-variant">Duration</dt>
-                            <dd class="font-mono text-mono-md tabular-nums text-on-surface">{{ $course['duration_days'] }} days</dd>
+                            <dd class="font-mono text-mono-md tabular-nums text-on-surface">{{ $course->duration_days }} days</dd>
                         </div>
                         <div class="flex items-center justify-between gap-gutter-sm py-gutter-sm last:pb-0">
                             <dt class="font-label text-label-sm uppercase text-on-surface-variant">Certificate</dt>
-                            <dd class="font-body text-body-md text-on-surface">{{ $course['certificate'] }}</dd>
+                            <dd class="font-body text-body-md text-on-surface">{{ $course->certificate }}</dd>
                         </div>
                     </dl>
 

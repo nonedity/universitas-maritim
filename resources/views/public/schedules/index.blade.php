@@ -47,5 +47,11 @@
         @else
             <x-ui.schedule-table :schedules="$schedules" />
         @endif
+
+        @if ($schedules->hasPages())
+            <div>
+                {{ $schedules->links() }}
+            </div>
+        @endif
     </div>
 @endsection

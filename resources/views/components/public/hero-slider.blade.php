@@ -64,8 +64,8 @@
                     class="relative flex min-h-96 w-full items-center lg:min-h-[520px]"
                 >
                     <img
-                        src="{{ \App\Support\ImageUrl::make($slide['image_path']) }}"
-                        alt="{{ $slide['title'] }}"
+                        src="{{ $slide->image_url }}"
+                        alt="{{ $slide->title }}"
                         class="absolute inset-0 h-full w-full object-cover"
                         @if ($index > 0) loading="lazy" @endif
                     >
@@ -74,13 +74,13 @@
                     <div class="relative z-10 mx-auto w-full max-w-7xl px-gutter-md py-section lg:px-page-margin">
                         <div class="flex max-w-2xl flex-col gap-gutter-md">
                             <h1 class="text-balance font-display text-display-lg-mobile text-on-primary lg:text-display-lg">
-                                {{ $slide['title'] }}
+                                {{ $slide->title }}
                             </h1>
                             <p class="text-pretty font-body text-body-md text-on-primary lg:text-body-lg">
-                                {{ $slide['subtitle'] }}
+                                {{ $slide->subtitle }}
                             </p>
                             <div class="pt-gutter-sm">
-                                <x-ui.button :href="$slide['link_url'] ?: '#'">Learn More</x-ui.button>
+                                <x-ui.button :href="$slide->link_url ?: '#'">Learn More</x-ui.button>
                             </div>
                         </div>
                     </div>

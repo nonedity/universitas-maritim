@@ -1,5 +1,4 @@
 @props(['siteLinks' => []])
-
 @php
     $navigation = [
         ['label' => 'Home', 'route' => 'home'],
@@ -48,8 +47,8 @@
             <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-surface-container-high">
                 @foreach ($siteLinks as $link)
                     <li>
-                        <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-on-primary">
-                            {{ $link['label'] }}
+                        <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="hover:text-on-primary">
+                            {{ $link->label }}
                         </a>
                     </li>
                 @endforeach

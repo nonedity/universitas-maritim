@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use App\Support\SampleData;
+use App\Models\SiteLink;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\View\View as ViewInstance;
@@ -23,7 +23,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         View::composer('layouts.public', function (ViewInstance $view): void {
-            $view->with('siteLinks', SampleData::siteLinks());
+            $view->with(
+                'siteLinks',
+                SiteLink::query()->orderBy('sort_order')->orderBy('id')->get(),
+            );
         });
     }
 }

@@ -2,56 +2,65 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\SampleData;
+use App\Enums\PostType;
+use App\Enums\ShipScheduleStatus;
+use App\Models\HeroSlide;
+use App\Models\MaritimeCourse;
+use App\Models\Page;
+use App\Models\Post;
+use App\Models\ShipSchedule;
+use App\Models\Testimonial;
 use Illuminate\Contracts\View\View;
 
 class HomeController extends Controller
 {
     public function index(): View
     {
-        $posts = collect(SampleData::posts())->whereNotNull('published_at');
-
-        $heroSlides = collect(SampleData::heroSlides())
-            ->where('is_active', true)
-            ->sortBy('sort_order')
-            ->values();
-
-        $latestNews = $posts
-            ->where('type', 'news')
-            ->sortByDesc('published_at')
+        $latestNews = Post::query()
+            ->where('type', PostType::News->value)
+            ->whereNotNull('published_at')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
             ->take(3)
-            ->values();
+            ->get();
 
-        $announcements = $posts
-            ->where('type', 'announcement')
-            ->sortByDesc('published_at')
+        $announcements = Post::query()
+            ->where('type', PostType::Announcement->value)
+            ->whereNotNull('published_at')
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
             ->take(3)
-            ->values();
-
-        $featuredCourses = collect(SampleData::maritimeCourses())
-            ->where('is_published', true)
-            ->take(3)
-            ->values();
-
-        $upcomingSchedules = collect(SampleData::shipSchedules())
-            ->whereIn('status', ['scheduled', 'sailing'])
-            ->sortBy('departs_at')
-            ->take(3)
-            ->values();
-
-        $testimonials = collect(SampleData::testimonials())
-            ->where('is_active', true)
-            ->take(3)
-            ->values();
+            ->get();
 
         return view('public.home', [
-            'heroSlides' => $heroSlides,
-            'welcome' => SampleData::welcomePage(),
+            'heroSlides' => HeroSlide::query()
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->get(),
+            'welcome' => Page::query()->where('key', 'welcome')->firstOrFail(),
             'latestNews' => $latestNews,
             'announcements' => $announcements,
-            'featuredCourses' => $featuredCourses,
-            'upcomingSchedules' => $upcomingSchedules,
-            'testimonials' => $testimonials,
+            'featuredCourses' => MaritimeCourse::query()
+                ->where('is_published', true)
+                ->orderBy('id')
+                ->take(3)
+                ->get(),
+            'upcomingSchedules' => ShipSchedule::query()
+                ->whereIn('status', [
+                    ShipScheduleStatus::Scheduled->value,
+                    ShipScheduleStatus::Sailing->value,
+                ])
+                ->where('departs_at', '>=', now())
+                ->orderBy('departs_at')
+                ->orderBy('id')
+                ->take(3)
+                ->get(),
+            'testimonials' => Testimonial::query()
+                ->where('is_active', true)
+                ->orderBy('id')
+                ->take(3)
+                ->get(),
         ]);
     }
 }

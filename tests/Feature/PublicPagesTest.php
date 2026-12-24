@@ -2,13 +2,26 @@
 
 namespace Tests\Feature;
 
+use App\Models\MaritimeCourse;
+use App\Models\Post;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PublicPagesTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed();
+    }
+
     public function test_public_pages_return_successful_responses(): void
     {
         $paths = [
+            '/',
             '/profile',
             '/study-programs',
             '/facilities',
@@ -37,6 +50,14 @@ class PublicPagesTest extends TestCase
         $this->get('/announcements/unknown-slug')->assertNotFound();
         $this->get('/news/spring-2027-cadet-admission-registration-opens')->assertNotFound();
         $this->get('/trainings/unknown-slug')->assertNotFound();
+    }
+
+    public function test_published_training_is_visible_publicly_and_unpublished_training_returns_not_found(): void
+    {
+        $this->get('/trainings/basic-safety-training-bst')
+            ->assertOk()
+            ->assertSee('Basic Safety Training (BST)');
+
         $this->get('/trainings/advanced-fire-fighting')->assertNotFound();
     }
 
@@ -85,5 +106,28 @@ class PublicPagesTest extends TestCase
             ->assertOk()
             ->assertSee('Jakarta — Semarang')
             ->assertDontSee('Jakarta — Batam');
+    }
+
+    public function test_public_news_and_training_lists_are_paginated(): void
+    {
+        foreach (range(1, 9) as $index) {
+            Post::factory()->create([
+                'title' => "Extra News {$index}",
+                'slug' => "extra-news-{$index}",
+            ]);
+
+            MaritimeCourse::factory()->create([
+                'name' => "Extra Course {$index}",
+                'slug' => "extra-course-{$index}",
+            ]);
+        }
+
+        $this->get('/news')
+            ->assertOk()
+            ->assertSee('page=2', false);
+
+        $this->get('/trainings')
+            ->assertOk()
+            ->assertSee('page=2', false);
     }
 }

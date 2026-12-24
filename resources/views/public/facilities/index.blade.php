@@ -14,17 +14,23 @@
             @foreach ($facilities as $facility)
                 <x-ui.card :tone="$loop->even ? 'secondary' : 'primary'" class="flex h-full flex-col">
                     <img
-                        src="{{ \App\Support\ImageUrl::make($facility['image_path']) }}"
-                        alt="{{ $facility['name'] }}"
+                        src="{{ $facility->image_url }}"
+                        alt="{{ $facility->name }}"
                         class="h-48 w-full object-cover"
                         loading="lazy"
                     >
                     <div class="flex flex-1 flex-col gap-gutter-sm p-gutter-lg">
-                        <h2 class="font-headline text-headline-sm text-on-surface">{{ $facility['name'] }}</h2>
-                        <p class="font-body text-body-sm text-on-surface-variant">{{ $facility['description'] }}</p>
+                        <h2 class="font-headline text-headline-sm text-on-surface">{{ $facility->name }}</h2>
+                        <p class="font-body text-body-sm text-on-surface-variant">{{ $facility->description }}</p>
                     </div>
                 </x-ui.card>
             @endforeach
         </div>
+
+        @if ($facilities->hasPages())
+            <div>
+                {{ $facilities->links() }}
+            </div>
+        @endif
     </div>
 @endsection

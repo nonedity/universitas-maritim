@@ -3,19 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\IndexTrainingRequest;
-use App\Support\SampleData;
+use App\Models\MaritimeCourse;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Str;
 
 class MaritimeTrainingController extends Controller
 {
     public function index(IndexTrainingRequest $request): View
     {
-        $publishedCourses = collect(SampleData::maritimeCourses())
-            ->where('is_published', true)
-            ->values();
+        $baseQuery = MaritimeCourse::query()->where('is_published', true);
 
-        $categories = $publishedCourses->pluck('category')->unique()->sort()->values();
+        $total = (clone $baseQuery)->count();
+
+        $categories = (clone $baseQuery)
+            ->orderBy('category')
+            ->pluck('category')
+            ->unique()
+            ->values();
 
         $categoryOptions = ['' => 'All Categories'] + $categories
             ->mapWithKeys(fn (string $category): array => [$category => $category])
@@ -25,21 +28,16 @@ class MaritimeTrainingController extends Controller
         $query = trim((string) ($filters['q'] ?? ''));
         $category = (string) ($filters['category'] ?? '');
 
-        $courses = $publishedCourses;
-
-        if ($query !== '') {
-            $courses = $courses->filter(
-                fn (array $course): bool => Str::contains(Str::lower($course['name']), Str::lower($query))
-            )->values();
-        }
-
-        if ($category !== '') {
-            $courses = $courses->where('category', $category)->values();
-        }
+        $courses = $baseQuery
+            ->when($query !== '', fn ($builder) => $builder->whereLike('name', "%{$query}%"))
+            ->when($category !== '', fn ($builder) => $builder->where('category', $category))
+            ->orderBy('id')
+            ->paginate(9)
+            ->withQueryString();
 
         return view('public.training.index', [
             'courses' => $courses,
-            'total' => $publishedCourses->count(),
+            'total' => $total,
             'query' => $query,
             'category' => $category,
             'categoryOptions' => $categoryOptions,
@@ -48,20 +46,17 @@ class MaritimeTrainingController extends Controller
 
     public function show(string $slug): View
     {
-        $course = collect(SampleData::maritimeCourses())->first(
-            fn (array $course): bool => $course['slug'] === $slug && $course['is_published']
-        );
-
-        abort_if($course === null, 404);
-
-        $schedules = collect(SampleData::shipSchedules())
-            ->where('maritime_course_id', $course['id'])
-            ->sortBy('departs_at')
-            ->values();
+        $course = MaritimeCourse::query()
+            ->where('slug', $slug)
+            ->where('is_published', true)
+            ->firstOrFail();
 
         return view('public.training.show', [
             'course' => $course,
-            'schedules' => $schedules,
+            'schedules' => $course->shipSchedules()
+                ->orderBy('departs_at')
+                ->orderBy('id')
+                ->get(),
         ]);
     }
 }

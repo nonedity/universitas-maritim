@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\ShipScheduleStatus;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -16,7 +17,7 @@ class IndexShipScheduleRequest extends FormRequest
     {
         return [
             'month' => ['nullable', 'date_format:Y-m'],
-            'status' => ['nullable', Rule::in(['scheduled', 'sailing', 'completed', 'cancelled'])],
+            'status' => ['nullable', Rule::enum(ShipScheduleStatus::class)],
         ];
     }
 }

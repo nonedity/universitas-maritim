@@ -15,14 +15,14 @@
 
             <x-ui.card tone="secondary" class="flex flex-col gap-gutter-md p-gutter-lg lg:col-span-5">
                 <img
-                    src="{{ \App\Support\ImageUrl::make($visionMission['image_path']) }}"
+                    src="{{ $visionMission->image_url }}"
                     alt="Port overlooking the maritime campus"
                     class="h-44 w-full rounded-md border border-outline-variant object-cover"
                     loading="lazy"
                 >
                 <span class="font-label text-label-sm uppercase text-secondary">Vision &amp; Mission</span>
-                <h2 class="font-headline text-headline-md text-on-surface">{{ $visionMission['title'] }}</h2>
-                <p class="whitespace-pre-line text-pretty font-body text-body-sm text-on-surface-variant">{{ $visionMission['body'] }}</p>
+                <h2 class="font-headline text-headline-md text-on-surface">{{ $visionMission->title }}</h2>
+                <p class="whitespace-pre-line text-pretty font-body text-body-sm text-on-surface-variant">{{ $visionMission->body }}</p>
             </x-ui.card>
         </section>
 

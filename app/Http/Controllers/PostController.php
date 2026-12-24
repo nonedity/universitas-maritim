@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\PostType;
 use App\Http\Requests\IndexPostRequest;
-use App\Support\SampleData;
+use App\Models\Post;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Str;
 
 class PostController extends Controller
 {
@@ -32,27 +32,31 @@ class PostController extends Controller
     private function renderIndex(IndexPostRequest $request, string $type): View
     {
         $meta = $this->meta($type);
-
-        $allPosts = collect(SampleData::posts())
-            ->where('type', $type)
-            ->whereNotNull('published_at')
-            ->sortByDesc('published_at')
-            ->values();
-
         $query = trim((string) ($request->validated('q') ?? ''));
 
-        $posts = $query === ''
-            ? $allPosts
-            : $allPosts->filter(function (array $post) use ($query): bool {
-                $haystack = Str::lower($post['title'].' '.$post['excerpt'].' '.$post['body']);
+        $baseQuery = Post::query()
+            ->where('type', $type)
+            ->whereNotNull('published_at');
 
-                return Str::contains($haystack, Str::lower($query));
-            })->values();
+        $total = (clone $baseQuery)->count();
+
+        $posts = $baseQuery
+            ->when($query !== '', function ($builder) use ($query): void {
+                $builder->where(function ($builder) use ($query): void {
+                    $builder->whereLike('title', "%{$query}%")
+                        ->orWhereLike('excerpt', "%{$query}%")
+                        ->orWhereLike('body', "%{$query}%");
+                });
+            })
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->paginate(9)
+            ->withQueryString();
 
         return view('public.posts.index', [
             'type' => $type,
             'posts' => $posts,
-            'total' => $allPosts->count(),
+            'total' => $total,
             'query' => $query,
             'eyebrow' => $meta['eyebrow'],
             'title' => $meta['title'],
@@ -65,13 +69,11 @@ class PostController extends Controller
 
     private function renderShow(string $slug, string $type): View
     {
-        $post = collect(SampleData::posts())->first(
-            fn (array $post): bool => $post['slug'] === $slug
-                && $post['type'] === $type
-                && $post['published_at'] !== null
-        );
-
-        abort_if($post === null, 404);
+        $post = Post::query()
+            ->where('type', $type)
+            ->where('slug', $slug)
+            ->whereNotNull('published_at')
+            ->firstOrFail();
 
         $meta = $this->meta($type);
 
@@ -84,7 +86,7 @@ class PostController extends Controller
 
     private function meta(string $type): array
     {
-        if ($type === 'news') {
+        if ($type === PostType::News->value) {
             return [
                 'eyebrow' => 'Campus Chronicle',
                 'title' => 'News & Campus Updates',

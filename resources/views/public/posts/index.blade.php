@@ -40,5 +40,11 @@
                 @endforeach
             </div>
         @endif
+
+        @if ($posts->hasPages())
+            <div>
+                {{ $posts->links() }}
+            </div>
+        @endif
     </div>
 @endsection

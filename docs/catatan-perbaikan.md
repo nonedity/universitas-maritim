@@ -12,8 +12,14 @@
 - **Perbaikan:** Controller admin diberi alias impor `AdminPostController` pada `routes/web.php`.
 - **Alasan:** Menghindari bentrok namespace sekaligus tetap membedakan controller publik dan admin.
 
-## 24 Desember 2026 — URL gambar unggahan memakai `asset()`
+## 24 Desember 2026 - URL gambar unggahan memakai `asset()`
 
 - **Masalah:** View memakai `asset($image_path)` sehingga gambar yang diunggah ke disk (path di luar `images/`) tidak tampil dengan URL yang benar.
 - **Perbaikan:** Dibuat trait `HasImageUrl` dengan accessor `image_url` yang memakai `asset()` untuk path `images/...` dan `Storage::url()` untuk path lainnya, lalu dipakai di view.
 - **Alasan:** Logika URL gambar terpusat dan konsisten antara aset bawaan dan unggahan lokal/Supabase Storage.
+
+## 24 Desember 2026 - Test beranda gagal setelah data publik memakai database
+
+- **Masalah:** `tests/Feature/ExampleTest.php` memanggil `GET /` tanpa menyiapkan database sehingga terjadi error `no such table: posts`.
+- **Perbaikan:** `ExampleTest` memakai `RefreshDatabase` dan menjalankan seeder sebelum memanggil beranda.
+- **Alasan:** Beranda kini membaca konten dari database, sehingga test harus menyiapkan skema dan data seed terlebih dahulu.

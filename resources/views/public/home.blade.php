@@ -17,21 +17,18 @@
 
                 <ul class="flex flex-col divide-y divide-outline-variant">
                     @foreach ($announcements as $announcement)
-                        @php
-                            $publishedAt = \Illuminate\Support\Carbon::parse($announcement['published_at']);
-                        @endphp
                         <li class="flex flex-col gap-1 py-gutter-sm first:pt-0 last:pb-0">
                             <div class="flex items-center justify-between gap-gutter-sm">
                                 <span class="font-label text-label-sm text-secondary">Announcement</span>
-                                <time datetime="{{ $announcement['published_at'] }}" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">
-                                    {{ $publishedAt->format('M d, Y') }}
+                                <time datetime="{{ $announcement->published_at->toIso8601String() }}" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">
+                                    {{ $announcement->published_at->format('M d, Y') }}
                                 </time>
                             </div>
                             <a
-                                href="{{ route('announcements.show', $announcement['slug']) }}"
+                                href="{{ route('announcements.show', $announcement->slug) }}"
                                 class="font-title text-title-md text-on-surface transition-colors duration-150 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
-                                {{ $announcement['title'] }}
+                                {{ $announcement->title }}
                             </a>
                         </li>
                     @endforeach
@@ -102,18 +99,18 @@
                 @endphp
                 <x-ui.card :tone="$tone" class="flex h-full flex-col justify-between gap-gutter-md p-gutter-lg">
                     <blockquote class="text-pretty font-body text-body-md text-on-surface">
-                        “{{ $testimonial['quote'] }}”
+                        “{{ $testimonial->quote }}”
                     </blockquote>
                     <footer class="flex items-center gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
                         <img
-                            src="{{ \App\Support\ImageUrl::make($testimonial['photo_path']) }}"
-                            alt="Portrait of {{ $testimonial['name'] }}"
+                            src="{{ $testimonial->image_url }}"
+                            alt="Portrait of {{ $testimonial->name }}"
                             class="h-10 w-10 shrink-0 rounded-full border border-outline-variant object-cover"
                             loading="lazy"
                         >
                         <div>
-                            <p class="font-title text-title-md text-on-surface">{{ $testimonial['name'] }}</p>
-                            <p class="font-body text-body-sm text-on-surface-variant">{{ $testimonial['role'] }}</p>
+                            <p class="font-title text-title-md text-on-surface">{{ $testimonial->name }}</p>
+                            <p class="font-body text-body-sm text-on-surface-variant">{{ $testimonial->role }}</p>
                         </div>
                     </footer>
                 </x-ui.card>

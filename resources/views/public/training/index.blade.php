@@ -56,5 +56,11 @@
                 @endforeach
             </div>
         @endif
+
+        @if ($courses->hasPages())
+            <div>
+                {{ $courses->links() }}
+            </div>
+        @endif
     </div>
 @endsection
