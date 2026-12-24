@@ -9,13 +9,9 @@
     @endphp
 
     <article class="mx-auto flex max-w-4xl flex-col gap-gutter-lg px-gutter-md py-section lg:px-page-margin">
-        <a
-            href="{{ route($indexRoute) }}"
-            class="inline-flex items-center gap-1 self-start rounded-sm font-label text-label-lg text-on-primary-container hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-        >
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-            <span>Back to {{ $singular === 'News' ? 'News' : 'Announcements' }}</span>
-        </a>
+        <x-ui.back-link :href="route($indexRoute)">
+            Back to {{ $singular === 'News' ? 'News' : 'Announcements' }}
+        </x-ui.back-link>
 
         <header class="flex flex-col gap-gutter-sm">
             <div class="flex flex-wrap items-center gap-gutter-sm">

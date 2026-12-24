@@ -2,29 +2,12 @@
 
 @section('title', 'Home — Sucky Maritime University')
 
-@php
-    $routeOrHash = static function (string $name, mixed $parameters = []): string {
-        return \Illuminate\Support\Facades\Route::has($name) ? route($name, $parameters) : '#';
-    };
-@endphp
-
 @section('content')
     <x-public.hero-slider :slides="$heroSlides" />
 
     <section class="mx-auto max-w-7xl px-gutter-md py-section lg:px-page-margin">
         <div class="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
-            <x-ui.card class="flex flex-col items-start gap-gutter-lg p-gutter-lg sm:flex-row lg:col-span-7 lg:p-gutter-xl">
-                <img
-                    src="{{ asset($welcome['image_path']) }}"
-                    alt="Portrait of the Rector of Sucky Maritime University"
-                    class="h-28 w-28 shrink-0 rounded-md border border-outline-variant object-cover sm:h-36 sm:w-36"
-                >
-                <div class="flex flex-col gap-gutter-sm">
-                    <span class="font-label text-label-sm uppercase text-on-primary-container">Leadership Welcome</span>
-                    <h2 class="font-headline text-headline-md text-on-surface">{{ $welcome['title'] }}</h2>
-                    <p class="whitespace-pre-line text-pretty font-body text-body-md text-on-surface-variant">{{ $welcome['body'] }}</p>
-                </div>
-            </x-ui.card>
+            <x-ui.welcome-card :welcome="$welcome" />
 
             <x-ui.card tone="secondary" class="flex flex-col gap-gutter-md p-gutter-lg lg:col-span-5">
                 <div class="flex items-center justify-between gap-gutter-sm">
@@ -45,7 +28,7 @@
                                 </time>
                             </div>
                             <a
-                                href="{{ $routeOrHash('announcements.show', $announcement['slug']) }}"
+                                href="{{ route('announcements.show', $announcement['slug']) }}"
                                 class="font-title text-title-md text-on-surface transition-colors duration-150 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                             >
                                 {{ $announcement['title'] }}
@@ -62,33 +45,13 @@
             <x-ui.section-heading
                 eyebrow="Campus Chronicle"
                 title="Latest News"
-                :link="$routeOrHash('news.index')"
+                :link="route('news.index')"
                 link-label="All News"
             />
 
             <div class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3">
                 @foreach ($latestNews as $post)
-                    @php
-                        $publishedAt = \Illuminate\Support\Carbon::parse($post['published_at']);
-                    @endphp
-                    <x-ui.card :href="$routeOrHash('news.show', $post['slug'])" class="flex h-full flex-col">
-                        <img
-                            src="{{ asset($post['image_path']) }}"
-                            alt="{{ $post['title'] }}"
-                            class="h-44 w-full object-cover"
-                            loading="lazy"
-                        >
-                        <div class="flex flex-1 flex-col gap-gutter-sm p-gutter-lg">
-                            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-                                <span class="font-label text-label-sm text-primary">News</span>
-                                <time datetime="{{ $post['published_at'] }}" class="font-mono text-mono-sm tabular-nums text-on-surface-variant">
-                                    {{ $publishedAt->format('M d, Y') }}
-                                </time>
-                            </div>
-                            <h3 class="font-title text-title-lg text-on-surface">{{ $post['title'] }}</h3>
-                            <p class="font-body text-body-sm text-on-surface-variant">{{ $post['excerpt'] }}</p>
-                        </div>
-                    </x-ui.card>
+                    <x-ui.post-card :post="$post" />
                 @endforeach
             </div>
         </div>
@@ -101,35 +64,17 @@
                     eyebrow="STCW Short Courses"
                     title="Featured Maritime Training"
                     eyebrow-tone="secondary"
-                    :link="$routeOrHash('training.index')"
+                    :link="route('training.index')"
                     link-label="All Courses"
                 />
 
                 <div class="grid grid-cols-1 items-stretch gap-gutter-lg md:grid-cols-3">
                     @foreach ($featuredCourses as $course)
-                        @php
-                            $tone = $loop->even ? 'secondary' : 'primary';
-                            $badgeTone = $loop->even ? 'primary' : 'secondary';
-                        @endphp
-                        <x-ui.card :tone="$tone" class="flex h-full flex-col justify-between gap-gutter-md p-gutter-lg">
-                            <div class="flex flex-col gap-gutter-sm">
-                                <div>
-                                    <x-ui.badge :tone="$badgeTone">{{ $course['category'] }}</x-ui.badge>
-                                </div>
-                                <h3 class="font-title text-title-lg text-on-surface">{{ $course['name'] }}</h3>
-                                <p class="font-body text-body-sm text-on-surface-variant">
-                                    <span class="font-mono text-mono-sm tabular-nums">{{ $course['duration_days'] }}</span>
-                                    Days • {{ $course['certificate'] }}
-                                </p>
-                                <p class="font-body text-body-sm text-on-surface-variant">
-                                    {{ \Illuminate\Support\Str::limit($course['description'], 120) }}
-                                </p>
-                            </div>
-                            <footer class="flex items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
-                                <span class="font-label text-label-sm text-secondary">Certificate included</span>
-                                <x-ui.button :href="$routeOrHash('training.show', $course['slug'])" size="sm">View Course</x-ui.button>
-                            </footer>
-                        </x-ui.card>
+                        <x-ui.course-card
+                            :course="$course"
+                            :tone="$loop->even ? 'secondary' : 'primary'"
+                            :badge-tone="$loop->even ? 'primary' : 'secondary'"
+                        />
                     @endforeach
                 </div>
             </div>
@@ -138,7 +83,7 @@
                 <x-ui.section-heading
                     eyebrow="Fleet Operations"
                     title="Upcoming Training Vessel Voyages"
-                    :link="$routeOrHash('schedules.index')"
+                    :link="route('schedules.index')"
                     link-label="Full Schedule"
                 />
 

@@ -5,13 +5,7 @@
 @section('content')
     <div class="mx-auto flex max-w-7xl flex-col gap-section px-gutter-md py-section lg:px-page-margin">
         <div class="flex flex-col gap-gutter-lg">
-            <a
-                href="{{ route('training.index') }}"
-                class="inline-flex items-center gap-1 self-start rounded-sm font-label text-label-lg text-on-primary-container hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            >
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
-                <span>Back to Maritime Training</span>
-            </a>
+            <x-ui.back-link :href="route('training.index')">Back to Maritime Training</x-ui.back-link>
 
             <div class="grid grid-cols-1 items-start gap-gutter-xl lg:grid-cols-12">
                 <div class="flex flex-col gap-gutter-lg lg:col-span-7">
