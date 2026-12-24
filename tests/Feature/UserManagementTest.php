@@ -84,6 +84,31 @@ class UserManagementTest extends TestCase
         $this->assertDatabaseMissing('users', ['id' => $user->id]);
     }
 
+    public function test_admin_cannot_demote_their_own_account(): void
+    {
+        $admin = User::factory()->admin()->create([
+            'name' => 'Original Admin',
+            'email' => 'original-admin@example.test',
+        ]);
+
+        $this->actingAs($admin)
+            ->from(route('admin.users.edit', $admin))
+            ->put(route('admin.users.update', $admin), [
+                'name' => 'Renamed Admin',
+                'email' => 'original-admin@example.test',
+                'role' => UserRole::Editor->value,
+                'password' => '',
+                'password_confirmation' => '',
+            ])
+            ->assertRedirect(route('admin.users.edit', $admin))
+            ->assertSessionHas('error', 'You cannot change your own role.');
+
+        $admin->refresh();
+
+        $this->assertSame(UserRole::Admin, $admin->role);
+        $this->assertSame('Original Admin', $admin->name);
+    }
+
     public function test_deleting_user_removes_post_images(): void
     {
         $disk = config('filesystems.default');

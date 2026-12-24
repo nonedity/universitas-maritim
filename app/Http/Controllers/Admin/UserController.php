@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\UserRole;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreUserRequest;
 use App\Http\Requests\Admin\UpdateUserRequest;
@@ -46,6 +47,10 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
         $data = $request->validated();
+
+        if ($request->user()->is($user) && $data['role'] !== UserRole::Admin->value) {
+            return back()->with('error', 'You cannot change your own role.');
+        }
 
         if (empty($data['password'])) {
             unset($data['password']);

@@ -1,6 +1,18 @@
 # Catatan Perbaikan
 
-## 24 Desember 2026 — Audit backend: kebersihan gambar dan duplikasi
+## 24 Desember 2026 - Test publik gagal tanpa variabel akun seeder di `.env`
+
+- **Masalah:** `php artisan test` gagal pada test yang menjalankan `DatabaseSeeder` karena `ADMIN_EMAIL`/`EDITOR_EMAIL` dan kata sandi akun tidak tersedia di `.env` lokal, sehingga insert user melanggar `NOT NULL`.
+- **Perbaikan:** Menambahkan nilai uji `ADMIN_*` dan `EDITOR_*` di `phpunit.xml` (tanpa mengubah `.env`).
+- **Alasan:** Test seeder menjadi deterministik dan tidak bergantung pada isi `.env` pengembang.
+
+## 24 Desember 2026 - Constraint Composer kehilangan karakter `^`
+
+- **Masalah:** Perintah Composer di shell Windows menulis constraint menjadi `"3.0"` alih-alih `"^3.0"`.
+- **Perbaikan:** `composer.json` dikoreksi menjadi `"^3.0"`, lalu `composer.lock` disinkronkan dengan `composer update --lock`.
+- **Alasan:** Constraint harus mengikuti instruksi dan mengizinkan patch/minor rilis Flysystem S3.
+
+## 24 Desember 2026 - Audit backend: kebersihan gambar dan duplikasi
 
 - **Masalah:** Menghapus user ikut menghapus post lewat cascade database, tetapi file gambar post tertinggal di storage. Aturan validasi unggahan, `authorize()`, filter pencarian, dan opsi status jadwal juga ditulis berulang di banyak file.
 - **Perbaikan:** `UserController@destroy` menghapus gambar post user saat user dihapus, `ImageStorage` melewati aset bawaan `images/...`, aturan unggahan dan otorisasi admin dipusatkan di `AdminRequest`, query berulang dipindah ke scope model, dan opsi status memakai `ShipScheduleStatus::options()`.

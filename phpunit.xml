@@ -19,6 +19,12 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <env name="ADMIN_NAME" value="Administrator"/>
+        <env name="ADMIN_EMAIL" value="admin@example.test"/>
+        <env name="ADMIN_PASSWORD" value="password"/>
+        <env name="EDITOR_NAME" value="Editor"/>
+        <env name="EDITOR_EMAIL" value="editor@example.test"/>
+        <env name="EDITOR_PASSWORD" value="password"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
