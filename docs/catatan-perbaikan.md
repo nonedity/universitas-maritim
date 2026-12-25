@@ -1,5 +1,11 @@
 # Catatan Perbaikan
 
+## 25 Desember 2026 - Ekspektasi jumlah status jadwal pada test demo
+
+- **Masalah:** `DemoContentSeederTest` awalnya mengharapkan 7 jadwal `scheduled` dan 5 `completed`, padahal data seeder berisi 8 `scheduled` dan 4 `completed`.
+- **Perbaikan:** Ekspektasi test disesuaikan menjadi 8 `scheduled`, 4 `completed`, 2 `cancelled`, dan 1 `sailing`.
+- **Alasan:** Total 15 jadwal tetap terpenuhi dan test memverifikasi status sesuai tanggal.
+
 ## 24 Desember 2026 - Konfigurasi deploy: artefak lokal ikut masuk image
 
 - **Masalah:** `.dockerignore` belum mengecualikan `database/database.sqlite`, log lokal, cache view/bootstrap, dan hasil test, sehingga `COPY . .` di `Dockerfile.vercel` menyalin data lokal ke image.
